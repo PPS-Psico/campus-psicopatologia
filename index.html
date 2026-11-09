@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/tokens.css?v=5">
   <link rel="stylesheet" href="assets/ui.css?v=7">
-  <link rel="stylesheet" href="assets/devolucion.css?v=5">
+  <link rel="stylesheet" href="assets/devolucion.css?v=6">
   <style>
     /* Aviso del primer parcial. Vive en esta página y se retira solo cuando
        cierra el parcial; no toca ui.css para no obligar a versionar todo. */
@@ -85,19 +85,24 @@
     </script>
 
     <details class="notas-parcial card" id="notas-parcial" hidden>
-      <summary>Notas del primer parcial</summary>
+      <summary>Notas de los parciales y recuperatorio</summary>
       <div class="notas-parcial__cuerpo">
         <p class="notas-parcial__nota" id="notas-parcial-nota"></p>
         <p id="notas-parcial-link" hidden>
           <a class="btn btn--secondary" href="parcial.html">Ver tu parcial corregido <span data-icon="arrowRight" data-size="16"></span></a>
         </p>
-        <p class="notas-parcial__nota">Para el segundo parcial: <a href="guia-respuestas.html">cómo responder una pregunta de parcial</a>, con ejemplos reales y anónimos del primero.</p>
-        <div class="dev-tabla-wrap">
-          <table class="dev-tabla">
-            <thead><tr><th scope="col">Estudiante</th><th scope="col" class="num">Nota final</th></tr></thead>
-            <tbody id="notas-parcial-filas"></tbody>
-          </table>
-        </div>
+
+        <section class="recuperatorio" id="recuperatorio" aria-labelledby="recuperatorio-titulo" hidden>
+          <h3 class="recuperatorio__titulo" id="recuperatorio-titulo">Recuperatorio · lunes 16/11</h3>
+          <p class="notas-parcial__nota">
+            El recuperatorio tiene el mismo formato que venimos trabajando en los parciales: se rinde desde el Campus
+            con Safe Exam Browser, con preguntas de opción múltiple y consignas a desarrollar.
+            Cada estudiante recupera solo el parcial que le corresponde.
+          </p>
+          <div class="recuperatorio__grupos" id="recuperatorio-grupos"></div>
+        </section>
+
+        <div id="notas-parcial-tablas" class="notas-parcial__tablas"></div>
       </div>
     </details>
 
@@ -254,8 +259,8 @@
     }
   </style>
 
-  <script src="parcial/config.js?v=12"></script>
-  <script type="module" src="assets/inicio-notas.js?v=3"></script>
+  <script src="parcial/config.js?v=14"></script>
+  <script type="module" src="assets/inicio-notas.js?v=4"></script>
   <script src="assets/icons.js?v=4"></script>
 <script src="assets/data.js?v=18"></script>
   <script src="assets/ui.js?v=9"></script>

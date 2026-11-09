@@ -9,9 +9,10 @@ window.EXAM_CONFIG = Object.freeze({
   // El segundo parcial (02/11). El simulacro de la clase 5 ya cerró: antes de
   // las 8:35 el acceso sólo muestra cuándo se abre el parcial.
   examId: "d5a9106c-9a43-4f54-a662-211f2d2f07bd",
-  // Las devoluciones y las notas siguen mostrando el primer parcial hasta que se
-  // publique la corrección del segundo.
-  feedbackExamId: "0b2f7900-acd5-4f9c-bb47-455127829e48",
+  // La devolución que se abre en Parcial: la del segundo parcial, ya publicado.
+  feedbackExamId: "d5a9106c-9a43-4f54-a662-211f2d2f07bd",
+  // Los parciales del cuatrimestre, en orden: las notas de Inicio (vista docente).
+  gradeExamIds: ["0b2f7900-acd5-4f9c-bb47-455127829e48", "d5a9106c-9a43-4f54-a662-211f2d2f07bd"],
   // Copia abierta del segundo parcial para que el equipo docente pruebe el
   // ingreso antes de la hora. Sólo la recibe una cuenta que el servidor
   // reconoce como correctora; los estudiantes siguen en examId.

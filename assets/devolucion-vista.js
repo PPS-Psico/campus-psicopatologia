@@ -164,6 +164,7 @@ export async function devolucionPropia(config) {
       studentName: datos.studentName,
       propia: releases.find((r) => r.examId === (config.feedbackExamId ?? config.examId)) ?? releases[0] ?? null,
       notas: datos.courseGrades ?? [],
+      recuperatorio: datos.recuperatorio ?? [],
       context,
     };
   } catch {
