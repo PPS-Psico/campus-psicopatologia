@@ -14,10 +14,10 @@ const graderApi = new GraderApi(config);
 const MODOS = {
   parcial: {
     examId: config.examId,
-    seb: "parcial/parcial-2.seb",
-    notOpen: ["Se abre hoy a las 8:35", "El acceso se habilita a las 8:35. Recargá la página en ese momento."],
-    closed: ["El parcial ya cerró", "El acceso terminó a las 10:30. Si tuviste un problema para entrar, avisale al equipo docente."],
-    done: "Ya entregaste el parcial",
+    seb: "parcial/recuperatorio.seb",
+    notOpen: ["Se abre el lunes a las 8:35", "El acceso se habilita a las 8:35. Recargá la página en ese momento."],
+    closed: ["El recuperatorio ya cerró", "El acceso terminó a las 10:30. Si tuviste un problema para entrar, avisale al equipo docente."],
+    done: "Ya entregaste el recuperatorio",
     badgeNotOpen: "Hoy · 8:35",
   },
   simulacro: {
@@ -52,6 +52,7 @@ const errorCopy = {
   identity_mismatch: ["Tus datos no coinciden", "El nombre que informa el Campus no coincide con el padrón. Avisale al equipo docente."],
   moodle_account_conflict: ["La cuenta del Campus no coincide", "Este DNI ya quedó asociado a otra cuenta. Avisale al equipo docente."],
   missing_api_config: ["Falta terminar la configuración", "Avisale al equipo docente."],
+  recuperatorio_no_corresponde: ["No tenés parciales para recuperar", "Según las notas publicadas, aprobaste los dos parciales. Si creés que es un error, avisale al equipo docente."],
 };
 
 function paint({ badge, badgeKind = "quiet", title, copy, button = false, note }) {
@@ -106,7 +107,36 @@ async function revelarCorreccion(context) {
 // del estudiante puede estar mal. Se pide el pase del parcial; si todavía no
 // está habilitado, se intenta con el simulacro. Si el simulacro ya cerró, se
 // vuelve al parcial para mostrar cuándo se abre.
+// Recuperatorio: cuatro versiones y cada estudiante tiene una (o dos partes, si
+// recupera los dos parciales). A la que no le corresponde, el servidor responde
+// exam_not_available; se prueban en orden y una parte ya entregada deja pasar a
+// la siguiente. Antes de la hora, la primera ya responde exam_not_open.
+async function pedirPaseRecuperatorio(context, ids) {
+  let entregado = null;
+  for (const id of ids) {
+    let data;
+    try {
+      data = await api.issuePass(id, context);
+    } catch (error) {
+      const code = error instanceof Error ? error.message : String(error);
+      if (code === "exam_not_available") continue;
+      throw Object.assign(error, { modo: "parcial" });
+    }
+    const status = data.attempt?.status;
+    if (status === "submitted" || status === "timed_out") {
+      entregado = data;
+      continue;
+    }
+    return { modo: "parcial", data, previa: entregado?.exam?.title ?? null };
+  }
+  if (entregado) return { modo: "parcial", data: entregado };
+  throw Object.assign(new Error("recuperatorio_no_corresponde"), { modo: "parcial" });
+}
+
 async function pedirPase(context) {
+  if (config.recuperatorioExamIds?.length) {
+    return pedirPaseRecuperatorio(context, config.recuperatorioExamIds);
+  }
   // El equipo docente entra a la copia de prueba, abierta antes de la hora.
   const examId = config.staffExamId && await loginDocente(context)
     ? config.staffExamId
@@ -136,7 +166,7 @@ async function prepare() {
   try {
     const context = await requestMoodleContext(config);
     revelarCorreccion(context);
-    const { modo, data } = await pedirPase(context);
+    const { modo, data, previa } = await pedirPase(context);
     const m = MODOS[modo];
     mostrarModo(modo);
 
@@ -162,9 +192,13 @@ async function prepare() {
     paint({
       badge: "Listo para entrar", badgeKind: "accent",
       title: `Hola, ${data.studentName || "estudiante"}`,
-      copy: status === "in_progress"
-        ? "Tenés un intento empezado. Al abrir el navegador seguro vas a encontrarlo donde lo dejaste."
-        : "Ya te reconocimos. Al abrir el navegador seguro entrás directo, sin iniciar sesión otra vez.",
+      copy: [
+        previa ? `Ya entregaste «${previa}». Ahora te queda la otra parte.` : "",
+        data.exam?.title ? `Te corresponde: ${data.exam.title}.` : "",
+        status === "in_progress"
+          ? "Tenés un intento empezado. Al abrir el navegador seguro vas a encontrarlo donde lo dejaste."
+          : "Ya te reconocimos. Al abrir el navegador seguro entrás directo, sin iniciar sesión otra vez.",
+      ].filter(Boolean).join(" "),
       button: true,
       note: vence
         ? `Este acceso vence a las ${vence}; si se vence, recargá la página. Necesitás Safe Exam Browser instalado.`

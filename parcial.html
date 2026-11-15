@@ -41,12 +41,12 @@
       <div class="rehearsal__launch-status">
         <span class="badge badge--quiet" id="launch-badge">Reconociéndote…</span>
       </div>
-      <p class="rehearsal__launch-title" id="launch-title">Abrir el parcial</p>
+      <p class="rehearsal__launch-title" id="launch-title">Abrir el recuperatorio</p>
       <p class="rehearsal__launch-copy" id="launch-copy">
         Estamos leyendo tus datos del Campus para prepararte el acceso.
       </p>
       <a class="btn btn--primary btn--lg" id="launch-button" href="#" hidden>
-        Abrir el parcial en el navegador seguro
+        Abrir el recuperatorio en el navegador seguro
         <span data-icon="arrowRight" data-size="18"></span>
       </a>
       <p class="exam-step__fallback" id="launch-note">
@@ -61,7 +61,7 @@
 
     <section class="guia-enlace card" aria-labelledby="guia-enlace-title">
       <div>
-        <p class="dev-eyebrow">Para el segundo parcial</p>
+        <p class="dev-eyebrow">Para el recuperatorio</p>
         <h2 class="guia-enlace__titulo" id="guia-enlace-title">Cómo responder una pregunta de parcial</h2>
         <p class="guia-enlace__texto">Los errores que más se repitieron en el primer parcial, con ejemplos reales y anónimos, y cómo evitarlos.</p>
       </div>
@@ -91,12 +91,12 @@
         <div class="exam-overview__status">
           <span class="badge badge--accent">Confirmado</span>
         </div>
-        <h2 class="sr-only" id="first-exam-title">Datos del segundo parcial</h2>
-        <p class="exam-overview__date" id="first-exam-date">2 de noviembre · 8:35 a 10:30</p>
-        <p class="exam-overview__scope" id="first-exam-scope">Unidades 3 y 4 · Clases 6 a 8</p>
+        <h2 class="sr-only" id="first-exam-title">Datos del recuperatorio</h2>
+        <p class="exam-overview__date" id="first-exam-date">16 de noviembre · 8:35 a 10:30</p>
+        <p class="exam-overview__scope" id="first-exam-scope">Sólo el parcial que te toca recuperar</p>
         <ul class="exam-overview__facts">
           <li><span data-icon="calendar" data-size="18"></span><span>La fecha, el horario y los contenidos ya están confirmados.</span></li>
-          <li><span data-icon="alert" data-size="18"></span><span>Cinco preguntas de opción múltiple y tres consignas, de las que elegís dos, hasta las 10:30.</span></li>
+          <li><span data-icon="alert" data-size="18"></span><span>El sistema te abre sólo la versión que te corresponde. Si recuperás los dos parciales, rendís dos partes, cada una con su nota.</span></li>
         </ul>
       </aside>
     </section>
@@ -114,10 +114,11 @@
 
     <section class="section settle" id="simulacro" aria-labelledby="rehearsal-title">
       <div class="section-head" data-modo="parcial">
-        <h2 class="section-head__title" id="rehearsal-title">Segundo parcial · Unidades 3 y 4</h2>
+        <h2 class="section-head__title" id="rehearsal-title">Recuperatorio · Lunes 16 de noviembre</h2>
         <p class="section-head__subtitle">
-          Lunes 2 de noviembre, de 8:35 a 10:30. Evalúa las clases 6 a 8: neurosis
-          obsesiva, fobia y angustia, paranoia y Schreber.
+          De 8:35 a 10:30. Recuperás el parcial que desaprobaste o no rendiste, con
+          los mismos contenidos: el primero, clases 1 a 5; el segundo, clases 6 a 8.
+          No entra bibliografía nueva.
         </p>
       </div>
       <div class="section-head" data-modo="simulacro" hidden>
@@ -146,7 +147,7 @@
               </dd>
             </div>
             <div>
-              <dt>Cinco preguntas de opción múltiple y tres consignas: elegís dos</dt>
+              <dt>Si recuperás un parcial: cinco de opción múltiple y tres consignas, elegís dos</dt>
               <dd>
                 Primero las cinco de opción múltiple, con una sola respuesta correcta y medio
                 punto cada una. Al final, tres consignas para desarrollar de 3,75 puntos cada
@@ -155,17 +156,28 @@
               </dd>
             </div>
             <div>
+              <dt>Si recuperás los dos: dos partes, cada una con su nota</dt>
+              <dd>
+                La parte A recupera el primer parcial y la B, el segundo. Cada parte tiene
+                cinco de opción múltiple y tres consignas, de las que elegís una (7,5 puntos).
+                Al entregar la parte A, salís del navegador seguro y volvés a esta página
+                para abrir la B. Tenés hasta las 10:30 para las dos: calculá una hora para
+                cada una. Si aprobás una sola parte, se te cuenta ese parcial.
+              </dd>
+            </div>
+            <div>
               <dt>Para aprobar hay que desarrollar</dt>
               <dd>
                 La opción múltiple sola no alcanza. Se aprueba con una consigna muy bien
                 desarrollada, o con las dos desarrolladas de manera aceptable aunque
-                incompleta.
+                incompleta. En la versión de los dos parciales, la consigna de cada parte
+                tiene que estar bien desarrollada.
               </dd>
             </div>
             <div>
               <dt>Hasta las 10:30, contadas por el servidor</dt>
               <dd>
-                El parcial cierra a las 10:30 para todos: si entrás tarde, tenés menos
+                El recuperatorio cierra a las 10:30 para todos: si entrás tarde, tenés menos
                 tiempo. El reloj no depende de tu computadora. Al terminar recibís un
                 comprobante con la hora de entrega.
               </dd>
@@ -520,8 +532,8 @@
     </footer>
   </main>
 
-  <script src="parcial/config.js?v=14"></script>
-  <script type="module" src="assets/parcial-launch.js?v=7"></script>
+  <script src="parcial/config.js?v=15"></script>
+  <script type="module" src="assets/parcial-launch.js?v=8"></script>
   <script type="module" src="assets/parcial-devolucion.js?v=3"></script>
 
   <script src="assets/icons.js?v=4"></script>
@@ -530,11 +542,11 @@
   <script>
     (function () {
       'use strict';
-      const firstExam = CAMPUS_DATA.PROGRAMA.find((entry) => entry.id === 'p02');
+      const firstExam = CAMPUS_DATA.PROGRAMA.find((entry) => entry.id === 'r01');
       if (!firstExam) return;
       document.getElementById('first-exam-date').textContent =
         `${CampusUI.Dates.short(firstExam.fecha)} · 8:35 a 10:30`;
-      document.getElementById('first-exam-scope').textContent = firstExam.alcance;
+      if (firstExam.alcance) document.getElementById('first-exam-scope').textContent = firstExam.alcance;
 
       const evaluationGrid = document.getElementById('evaluacion-grid');
       const evaluations = CAMPUS_DATA.PROGRAMA.filter((entry) =>

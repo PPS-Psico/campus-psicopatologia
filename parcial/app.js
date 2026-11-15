@@ -10,7 +10,12 @@ import {
 } from "./exam-core.js";
 
 const config = window.EXAM_CONFIG;
-const tokenStorageKey = `psicopato-exam-token:${config.examId}:${config.practiceClass || "internal"}`;
+// Con pase, la sesión guardada se ata a ese pase: en el recuperatorio de los
+// dos parciales, la parte B llega con otro pase y no tiene que retomar la A.
+// Una recarga conserva la URL, y con ella el mismo pase y la misma sesión.
+const tokenStorageKey = config.launchPass
+  ? `psicopato-exam-token:pase:${config.launchPass.slice(0, 24)}`
+  : `psicopato-exam-token:${config.examId}:${config.practiceClass || "internal"}`;
 const elements = Object.fromEntries([
   "boot", "boot-copy", "fatal", "fatal-title", "fatal-copy", "fatal-detail", "retry-button",
   "exam", "exam-title", "student-name", "save-state", "save-copy", "timer",
