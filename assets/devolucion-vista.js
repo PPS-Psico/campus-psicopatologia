@@ -150,6 +150,13 @@ export function pintarListaNotas(cuerpo, filas, propio = "") {
   });
 }
 
+// Las evaluaciones publicadas, de la más reciente a la más vieja. Las que se
+// publicaron el mismo día van por título, así la parte A queda antes que la B.
+export function ordenarEntregas(releases) {
+  const dia = (r) => (r.publishedAt ?? "").slice(0, 10);
+  return [...releases].sort((x, y) => dia(y).localeCompare(dia(x)) || (x.examTitle ?? "").localeCompare(y.examTitle ?? "", "es"));
+}
+
 // La devolución publicada de quien abre la página. Si no es estudiante del
 // parcial (por ejemplo, alguien del equipo docente) o todavía no hay nada
 // publicado, devuelve null sin mostrar errores: la página sigue igual.
@@ -163,6 +170,9 @@ export async function devolucionPropia(config) {
     return {
       studentName: datos.studentName,
       propia: releases.find((r) => r.examId === (config.feedbackExamId ?? config.examId)) ?? releases[0] ?? null,
+      // Todas las devoluciones publicadas, de la más reciente a la más vieja
+      // (el recuperatorio arriba de los parciales).
+      todas: ordenarEntregas(releases),
       notas: datos.courseGrades ?? [],
       recuperatorio: datos.recuperatorio ?? [],
       context,

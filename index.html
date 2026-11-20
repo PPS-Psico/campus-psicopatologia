@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/tokens.css?v=5">
   <link rel="stylesheet" href="assets/ui.css?v=7">
-  <link rel="stylesheet" href="assets/devolucion.css?v=6">
+  <link rel="stylesheet" href="assets/devolucion.css?v=7">
   <style>
     /* Aviso del primer parcial. Vive en esta página y se retira solo cuando
        cierra el parcial; no toca ui.css para no obligar a versionar todo. */
@@ -84,23 +84,30 @@
       })();
     </script>
 
+    <section class="aviso" id="aviso-final" data-hasta="2026-12-21T13:30:00Z" aria-labelledby="aviso-final-title">
+      <h2 class="aviso__title" id="aviso-final-title">Examen final de diciembre</h2>
+      <p>
+        Hay dos llamados, el lunes 14 de diciembre y el lunes 21 de diciembre, los dos a las 8:30.
+        El examen es oral y virtual, por Google Meet.
+      </p>
+      <p>
+        Podés llevar un tema preparado para empezar el examen.
+      </p>
+    </section>
+    <script>
+      (function () {
+        var aviso = document.getElementById('aviso-final');
+        if (aviso && Date.now() >= Date.parse(aviso.dataset.hasta)) aviso.hidden = true;
+      })();
+    </script>
+
     <details class="notas-parcial card" id="notas-parcial" hidden>
-      <summary>Notas de los parciales y recuperatorio</summary>
+      <summary>Notas de los parciales y del recuperatorio</summary>
       <div class="notas-parcial__cuerpo">
         <p class="notas-parcial__nota" id="notas-parcial-nota"></p>
         <p id="notas-parcial-link" hidden>
-          <a class="btn btn--secondary" href="parcial.html">Ver tu parcial corregido <span data-icon="arrowRight" data-size="16"></span></a>
+          <a class="btn btn--secondary" href="parcial.html">Ver tus evaluaciones corregidas <span data-icon="arrowRight" data-size="16"></span></a>
         </p>
-
-        <section class="recuperatorio" id="recuperatorio" aria-labelledby="recuperatorio-titulo" hidden>
-          <h3 class="recuperatorio__titulo" id="recuperatorio-titulo">Recuperatorio · lunes 16/11</h3>
-          <p class="notas-parcial__nota">
-            El recuperatorio tiene el mismo formato que venimos trabajando en los parciales: se rinde desde el Campus
-            con Safe Exam Browser, con preguntas de opción múltiple y consignas a desarrollar.
-            Cada estudiante recupera solo el parcial que le corresponde.
-          </p>
-          <div class="recuperatorio__grupos" id="recuperatorio-grupos"></div>
-        </section>
 
         <div id="notas-parcial-tablas" class="notas-parcial__tablas"></div>
       </div>
@@ -259,8 +266,8 @@
     }
   </style>
 
-  <script src="parcial/config.js?v=14"></script>
-  <script type="module" src="assets/inicio-notas.js?v=4"></script>
+  <script src="parcial/config.js?v=16"></script>
+  <script type="module" src="assets/inicio-notas.js?v=5"></script>
   <script src="assets/icons.js?v=4"></script>
 <script src="assets/data.js?v=18"></script>
   <script src="assets/ui.js?v=9"></script>

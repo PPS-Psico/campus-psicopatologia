@@ -11,8 +11,12 @@ window.EXAM_CONFIG = Object.freeze({
   examId: "d5a9106c-9a43-4f54-a662-211f2d2f07bd",
   // La devolución que se abre en Parcial: la del segundo parcial, ya publicado.
   feedbackExamId: "d5a9106c-9a43-4f54-a662-211f2d2f07bd",
-  // Los parciales del cuatrimestre, en orden: las notas de Inicio (vista docente).
-  gradeExamIds: ["0b2f7900-acd5-4f9c-bb47-455127829e48", "d5a9106c-9a43-4f54-a662-211f2d2f07bd"],
+  // Los parciales y el recuperatorio, en orden: las notas de Inicio (vista docente).
+  gradeExamIds: [
+    "0b2f7900-acd5-4f9c-bb47-455127829e48", "d5a9106c-9a43-4f54-a662-211f2d2f07bd",
+    "a38a3540-bbda-4fd9-8d70-2c8f0c3814bb", "0f83331d-8e9e-46a5-b8a9-75b1137d371f",
+    "cef64775-d476-48d3-8c34-f53227e0370a", "9479a5ee-550b-4689-8a68-c219fd9347af",
+  ],
   // El recuperatorio del 16/11: cuatro versiones, en este orden. El servidor
   // deja entrar a cada estudiante sólo a la suya (exams.recovers) y la página
   // del Campus prueba en orden; quien recupera los dos rinde la parte A y

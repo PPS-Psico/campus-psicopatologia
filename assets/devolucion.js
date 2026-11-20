@@ -5,7 +5,7 @@
 import { requestMoodleContext } from "../parcial/api.js?v=4";
 import { GraderApi } from "../docentes/api.js?v=5";
 import { FeedbackApi } from "../devolucion/api.js?v=2";
-import { crear, numero, etiquetaResultado, pintarDevolucion, pintarListaNotas } from "./devolucion-vista.js?v=3";
+import { crear, numero, etiquetaResultado, ordenarEntregas, pintarDevolucion, pintarListaNotas } from "./devolucion-vista.js?v=5";
 
 const config = window.EXAM_CONFIG ?? {};
 const $ = (id) => document.getElementById(id);
@@ -130,15 +130,22 @@ async function iniciar() {
   try {
     await feedback.launch(context);
     const datos = await feedback.get();
-    const propia = (datos.releases ?? []).find((r) => r.examId === (config.feedbackExamId ?? config.examId)) ?? (datos.releases ?? [])[0];
-    if (!propia) {
+    // Todas las devoluciones publicadas, la más reciente arriba.
+    const todas = ordenarEntregas(datos.releases ?? []);
+    if (!todas.length) {
       $("dev-lead").textContent = `${datos.studentName ?? ""}, tu devolución todavía no se publicó. Cuando esté lista, aparece acá.`;
       return;
     }
-    $("dev-lead").textContent = `${datos.studentName}, esta es la corrección de tu parcial: la nota, `
-      + "lo que escribiste con las marcas de la correctora y las respuestas de la opción múltiple.";
-    pintarDevolucion($("mi-devolucion"), propia);
-    $("mi-devolucion").hidden = false;
+    $("dev-lead").textContent = `${datos.studentName}, esta es la corrección de tus evaluaciones, la más reciente primero. `
+      + "En cada una están la nota, lo que escribiste con las marcas de la correctora y las respuestas de la opción múltiple.";
+    const destino = $("mi-devolucion");
+    destino.replaceChildren();
+    todas.forEach((snap) => {
+      const bloque = crear("div", "dev-entrega");
+      pintarDevolucion(bloque, snap);
+      destino.append(bloque);
+    });
+    destino.hidden = false;
     pintarNotas(datos.courseGrades ?? [], datos.studentName);
   } catch (error) {
     $("dev-lead").textContent = "";
