@@ -13,20 +13,31 @@
   <link rel="stylesheet" href="assets/ui.css?v=7">
   <link rel="stylesheet" href="assets/parcial-info.css?v=10">
   <style>
-    .final-head { padding-block: var(--space-8) var(--space-4); }
-    .final-head__eyebrow { font-weight: 600; color: var(--accent, #0f766e); margin: 0 0 var(--space-2); }
+    .final-page { max-width: 1280px; }
+    .final-head { padding-block: var(--space-12) var(--space-4); align-items: center; }
+    .final-head h1 { max-width: 16ch; }
+    .final-head__eyebrow { font-weight: 600; color: var(--accent-text); margin: 0 0 var(--space-3); }
+    .final-head .exam-overview__facts { gap: var(--space-4); }
+    .final-conditions { max-width: none; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--layout-gap); row-gap: var(--space-8); }
+    .final-test { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 400px); gap: var(--layout-gap); align-items: start; }
+    .final-test .exam-steps { max-width: none; }
+    .final-test .rehearsal__launch { position: sticky; top: var(--space-6); }
+    .final-test .rehearsal__launch-copy strong { color: var(--text-strong); }
+    @media (max-width: 900px) {
+      .final-conditions, .final-test { grid-template-columns: 1fr; }
+      .final-test .rehearsal__launch { position: static; max-width: 620px; }
+    }
   </style>
 </head>
 <body>
 <!--
   Página pública, sin depender de la sesión del Campus: la leen también
   estudiantes de otras comisiones que no están matriculados en el aula 12209.
-  Los textos marcados con class="pendiente" hay que completarlos antes de
-  mandar el link.
+  Es el instructivo que se manda por correo, así que reemplaza al PDF.
 -->
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
 
-  <main class="container" id="contenido" style="max-width: 860px;">
+  <main class="container final-page" id="contenido">
 
     <section class="exam-info-hero settle final-head" aria-labelledby="page-title">
       <div>
@@ -54,8 +65,10 @@
         <p class="exam-overview__date">Lunes 14 o lunes 21 de diciembre · 8:30</p>
         <p class="exam-overview__scope">Por Google Meet, en el llamado en que te inscribiste</p>
         <ul class="exam-overview__facts">
-          <li><span data-icon="calendar" data-size="18"></span><span>Cuatro preguntas sobre el programa de la materia que cursaste.</span></li>
-          <li><span data-icon="check" data-size="18"></span><span>El escrito es eliminatorio. Si lo aprobás, pasás al oral el mismo día.</span></li>
+          <li><span data-icon="check" data-size="18"></span><span>Cuatro preguntas para desarrollar sobre el programa de la materia que cursaste.</span></li>
+          <li><span data-icon="check" data-size="18"></span><span>Es eliminatorio. Si lo aprobás, pasás al oral el mismo día.</span></li>
+          <li><span data-icon="check" data-size="18"></span><span>Entrás con tu DNI y tu número de legajo, sin usuario del Campus.</span></li>
+          <li><span data-icon="calendar" data-size="18"></span><span>Instalá y probá el navegador antes del viernes 11 de diciembre.</span></li>
         </ul>
       </aside>
     </section>
@@ -64,7 +77,7 @@
       <div class="section-head">
         <h2 class="section-head__title" id="escrito-title">Cómo es el escrito</h2>
       </div>
-      <dl class="rehearsal__conditions">
+      <dl class="rehearsal__conditions final-conditions">
         <div>
           <dt>Cuatro preguntas para desarrollar</dt>
           <dd>
@@ -180,6 +193,7 @@
         </p>
       </div>
 
+      <div class="final-test">
       <ol class="exam-steps">
         <li class="exam-step">
           <div>
@@ -198,12 +212,9 @@
           <div>
             <h3 class="exam-step__title">Tocá el botón de prueba</h3>
             <div class="exam-step__copy">
-              <p>El navegador te va a preguntar si querés abrir Safe Exam Browser.
-              Aceptá.</p>
-              <p><a class="btn btn--primary" href="sebs://pps-psico.github.io/campus-psicopatologia/parcial/mesa-prueba.seb">Probar el navegador seguro <span data-icon="arrowRight" data-size="16"></span></a></p>
-              <p class="exam-step__fallback">Si el botón no hace nada,
-              <a href="parcial/mesa-prueba.seb" download="mesa-prueba.seb">descargá el archivo .seb</a>
-              y abrilo con doble clic.</p>
+              <p>Abrí esta página en la computadora donde instalaste el navegador y tocá
+              <strong>Probar el navegador seguro</strong>. El navegador te va a preguntar si
+              querés abrir Safe Exam Browser. Aceptá.</p>
             </div>
           </div>
         </li>
@@ -228,6 +239,19 @@
           </div>
         </li>
       </ol>
+
+      <aside class="rehearsal__launch" aria-labelledby="launch-title">
+        <p class="rehearsal__launch-title" id="launch-title">Probar el navegador seguro</p>
+        <p class="rehearsal__launch-copy">
+          Abre Safe Exam Browser con la misma configuración del examen. Tené a mano tu
+          <strong>DNI</strong> y tu <strong>número de legajo</strong>. Tarda menos de un minuto.
+        </p>
+        <a class="btn btn--primary btn--lg" href="sebs://pps-psico.github.io/campus-psicopatologia/parcial/mesa-prueba.seb">Probar el navegador seguro <span data-icon="arrowRight" data-size="18"></span></a>
+        <p class="exam-step__fallback">Si el botón no hace nada,
+        <a href="parcial/mesa-prueba.seb" download="mesa-prueba.seb">descargá el archivo .seb</a>
+        y abrilo con doble clic.</p>
+      </aside>
+      </div>
     </section>
 
     <section class="section settle readiness-grid" aria-labelledby="problemas-title">
@@ -239,7 +263,7 @@
           <li><span data-icon="check" data-size="19"></span><span>Si aparece un aviso de que hay un programa no permitido, cerralo o reiniciá la computadora y probá de nuevo.</span></li>
           <li><span data-icon="check" data-size="19"></span><span>Si dice que no figurás en la lista, revisá el DNI y el legajo. Si están bien, escribinos.</span></li>
           <li><span data-icon="check" data-size="19"></span><span>Si no podés instalar el programa, por ejemplo en una computadora del trabajo, conseguí otra para el día de la mesa y hacé la prueba en esa.</span></li>
-          <li><span data-icon="check" data-size="19"></span><span>Para cualquier otro problema, respondé el correo donde te mandamos este instructivo, con una foto de la pantalla.</span></li>
+          <li><span data-icon="check" data-size="19"></span><span>Para cualquier otro problema, respondé el correo donde te mandamos este link, con una foto de la pantalla.</span></li>
         </ul>
       </div>
 
