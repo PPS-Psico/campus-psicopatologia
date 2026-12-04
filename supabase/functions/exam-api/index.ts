@@ -55,6 +55,10 @@ const safeBrowserMesaConfigKey = (
   Deno.env.get("SEB_MESA_CONFIG_KEY")
     ?? "855338619f9a347e07408621aba615af0f5fc7e97d6425f0c85a15c23c308a0f"
 ).trim().toLowerCase();
+// La prueba técnica de la mesa tiene su propio archivo (mesa-prueba.seb), que
+// abre index.html?mesa=1&prueba=1 sin depender de que SEB pase la consulta del
+// enlace sebs://. Con esa clave sólo se puede hacer la prueba, nunca rendir.
+const safeBrowserMesaPruebaConfigKey = "3b6add3dbd953ce7735c014c44268c27c0e82c84f3486ba48ecca7759d527cbd";
 const safeBrowserExamKeys = (Deno.env.get("SEB_BROWSER_EXAM_KEYS") ?? "")
   .split(",")
   .map((value) => value.trim().toLowerCase())
@@ -96,7 +100,12 @@ async function sha256(value: string): Promise<string> {
   return Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, "0")).join("");
 }
 
-async function verifySafeExamBrowser(req: Request, body: Record<string, unknown>): Promise<void> {
+// Devuelve qué configuración acreditó el pedido: la de los parciales y la mesa
+// ("exam") o la de la prueba técnica de la mesa ("mesa_prueba").
+async function verifySafeExamBrowser(
+  req: Request,
+  body: Record<string, unknown>,
+): Promise<"exam" | "mesa_prueba"> {
   const proof = body.seb && typeof body.seb === "object"
     ? body.seb as Record<string, unknown>
     : {};
@@ -115,6 +124,14 @@ async function verifySafeExamBrowser(req: Request, body: Record<string, unknown>
     const mesaResult = await verifyWith(safeBrowserMesaConfigKey);
     if (mesaResult === "valid" || result === "not_configured") result = mesaResult;
   }
+  let matched: "exam" | "mesa_prueba" = "exam";
+  if (result !== "valid") {
+    const pruebaResult = await verifyWith(safeBrowserMesaPruebaConfigKey);
+    if (pruebaResult === "valid") {
+      result = pruebaResult;
+      matched = "mesa_prueba";
+    }
+  }
   // Mientras la firma de SEB no cierre, cada intento deja registrado qué mandó
   // el navegador y qué esperaba el servidor. Es la única forma de resolverlo sin
   // pedirle al estudiante una foto de la pantalla.
@@ -128,9 +145,10 @@ async function verifySafeExamBrowser(req: Request, body: Record<string, unknown>
       })));
     } catch (_) { /* el diagnóstico nunca puede impedir rendir */ }
   }
-  if (!safeBrowserRequired) return;
+  if (!safeBrowserRequired) return "exam";
   if (result === "not_configured") throw new Error("safe_browser_not_configured");
   if (result !== "valid") throw new Error("safe_browser_invalid");
+  return matched;
 }
 
 async function readJsonObject(req: Request): Promise<Record<string, unknown>> {
@@ -285,7 +303,10 @@ const securedHandler = withSupabase(
         return json({ ...(data as Record<string, unknown>), pass: passToken });
       }
 
-      await verifySafeExamBrowser(req, body);
+      const sebConfig = await verifySafeExamBrowser(req, body);
+      if (sebConfig === "mesa_prueba" && action !== "mesa_check") {
+        throw new Error("safe_browser_invalid");
+      }
       const rawAttemptToken = req.headers.get("x-exam-token") ?? "";
 
       // Mesa de final: quien rinde no está en el Campus, así que entra con DNI y
