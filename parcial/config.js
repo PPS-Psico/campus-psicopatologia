@@ -44,6 +44,11 @@ window.EXAM_CONFIG = Object.freeze({
   // Safe Exam Browser agrega este parámetro a la URL de inicio, tomándolo del
   // enlace sebs:// que arma el Campus con la identidad ya resuelta.
   launchPass: (examParams.get("pase") || "").slice(0, 256),
+  // Mesa de final: mesa-final.seb abre index.html?mesa=1. El enlace de prueba le
+  // agrega prueba=1; según la plataforma SEB lo suma con & o con un segundo ?,
+  // así que se busca en la dirección completa.
+  mesa: examParams.has("mesa") || location.search.includes("mesa=1"),
+  mesaPrueba: /[?&]prueba=1(?![0-9])/.test(location.search),
   demo: Boolean(practiceClass) || examParams.get("demo") === "1"
     || (isLocalExam && !location.search.includes("production=1")),
 });

@@ -33,6 +33,8 @@ export class ExamApi {
   launch(examId, context) { return this.request("launch", { examId, context }); }
   launchWithPass(pass) { return this.request("launch", { pass }); }
   issuePass(examId, context) { return this.request("pass", { examId, context }); }
+  mesaCheck(dni, legajo) { return this.request("mesa_check", { dni, legajo }); }
+  mesaLaunch(dni, legajo) { return this.request("mesa_launch", { dni, legajo }); }
   state(token) { return this.request("state", {}, token); }
   save(token, responses) { return this.request("save", { responses }, token); }
   submit(token) { return this.request("submit", {}, token); }

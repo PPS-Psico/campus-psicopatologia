@@ -46,6 +46,15 @@ const decoder = new TextDecoder("utf-8", { fatal: true });
 const maxRequestBytes = 128_000;
 const allowedOrigin = Deno.env.get("EXAM_APP_ORIGIN") ?? "https://pps-psico.github.io";
 const safeBrowserConfigKey = (Deno.env.get("SEB_CONFIG_KEY") ?? "").trim().toLowerCase();
+// La mesa de final usa su propio archivo .seb (mesa-final.seb), con otra Config
+// Key. Se acepta cualquiera de las dos, así el archivo de la mesa no deja sin
+// efecto el de los parciales. La Config Key no es secreta: cualquiera que baje
+// el .seb público puede calcularla. Por eso puede quedar acá como valor por
+// defecto, y el secreto SEB_MESA_CONFIG_KEY, si existe, la reemplaza.
+const safeBrowserMesaConfigKey = (
+  Deno.env.get("SEB_MESA_CONFIG_KEY")
+    ?? "855338619f9a347e07408621aba615af0f5fc7e97d6425f0c85a15c23c308a0f"
+).trim().toLowerCase();
 const safeBrowserExamKeys = (Deno.env.get("SEB_BROWSER_EXAM_KEYS") ?? "")
   .split(",")
   .map((value) => value.trim().toLowerCase())
@@ -91,16 +100,21 @@ async function verifySafeExamBrowser(req: Request, body: Record<string, unknown>
   const proof = body.seb && typeof body.seb === "object"
     ? body.seb as Record<string, unknown>
     : {};
-  const result = await verifySafeBrowserRequest({
+  const verifyWith = (configKey: string) => verifySafeBrowserRequest({
     required: safeBrowserRequired,
     requestUrl: req.url,
     examUrl: safeBrowserExamUrl,
-    configKey: safeBrowserConfigKey,
+    configKey,
     browserExamKeys: safeBrowserExamKeys,
     directConfigHash: req.headers.get("x-safeexambrowser-configkeyhash"),
     directBrowserExamHash: req.headers.get("x-safeexambrowser-requesthash"),
     javascriptProof: proof,
   });
+  let result = await verifyWith(safeBrowserConfigKey);
+  if (result !== "valid" && safeBrowserMesaConfigKey) {
+    const mesaResult = await verifyWith(safeBrowserMesaConfigKey);
+    if (mesaResult === "valid" || result === "not_configured") result = mesaResult;
+  }
   // Mientras la firma de SEB no cierre, cada intento deja registrado qué mandó
   // el navegador y qué esperaba el servidor. Es la única forma de resolverlo sin
   // pedirle al estudiante una foto de la pantalla.
@@ -232,6 +246,9 @@ function publicError(error: unknown): { status: number; code: string } {
     invalid_event_type: { status: 400, code: "invalid_event_type" },
     invalid_event_details: { status: 400, code: "invalid_event_details" },
     safe_browser_invalid: { status: 403, code: "safe_browser_invalid" },
+    invalid_mesa_identity: { status: 400, code: "invalid_mesa_identity" },
+    mesa_not_registered: { status: 403, code: "mesa_not_registered" },
+    mesa_too_many_attempts: { status: 429, code: "mesa_too_many_attempts" },
     safe_browser_not_configured: { status: 503, code: "safe_browser_not_configured" },
   };
   const match = Object.keys(known).find((code) => message.includes(code));
@@ -270,6 +287,41 @@ const securedHandler = withSupabase(
 
       await verifySafeExamBrowser(req, body);
       const rawAttemptToken = req.headers.get("x-exam-token") ?? "";
+
+      // Mesa de final: quien rinde no está en el Campus, así que entra con DNI y
+      // legajo contra el padrón de la mesa. La prueba técnica sólo confirma el
+      // padrón y deja registro; el ingreso abre el examen habilitado.
+      if (action === "mesa_check" || action === "mesa_launch") {
+        const dni = typeof body.dni === "string" ? body.dni.replace(/[.\s-]/g, "") : "";
+        const legajo = typeof body.legajo === "string" ? body.legajo.replace(/[.\s-]/g, "") : "";
+        if (!/^\d{6,9}$/.test(dni) || !/^\d{1,7}$/.test(legajo)) {
+          throw new Error("invalid_mesa_identity");
+        }
+        if (action === "mesa_check") {
+          const platform = typeof (body.seb as Record<string, unknown> | undefined)?.version === "string"
+            ? String((body.seb as Record<string, unknown>).version).slice(0, 120)
+            : "";
+          const { data, error } = await admin.rpc("exam_mesa_check", {
+            p_dni: Number(dni),
+            p_legajo: Number(legajo),
+            p_details: { seb: platform },
+          });
+          if (error) throw error;
+          const result = data as Record<string, unknown>;
+          if (typeof result?.error === "string") throw new Error(result.error);
+          return json(result);
+        }
+        const attemptToken = randomToken();
+        const { data, error } = await admin.rpc("exam_mesa_launch", {
+          p_dni: Number(dni),
+          p_legajo: Number(legajo),
+          p_attempt_token_hash: await sha256(attemptToken),
+        });
+        if (error) throw error;
+        const result = data as Record<string, unknown>;
+        if (typeof result?.error === "string") throw new Error(result.error);
+        return json({ ...result, attemptToken });
+      }
 
       if (action === "launch") {
         const attemptToken = randomToken();

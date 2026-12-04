@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../assets/tokens.css?v=6">
-  <link rel="stylesheet" href="styles.css?v=8">
+  <link rel="stylesheet" href="styles.css?v=9">
   <script src="../assets/ui.js?v=9" defer></script>
 </head>
 <body data-unit="1">
@@ -34,6 +34,38 @@
       <p id="fatal-copy">Volvé al Campus e ingresá nuevamente desde el enlace del parcial.</p>
       <p id="fatal-detail" class="fatal__detail"></p>
       <button class="button button--primary" id="retry-button" type="button">Reintentar</button>
+    </div>
+  </div>
+
+  <!-- Mesa de final: quien rinde entra con DNI y legajo (no viene del Campus). -->
+  <div class="fatal mesa" id="mesa-login" hidden>
+    <form class="fatal__content mesa__form" id="mesa-form" novalidate>
+      <h1 id="mesa-title">Ingresá con tu DNI y tu legajo</h1>
+      <p id="mesa-copy">Mesa de final de Psicopatología I. Escribí tu DNI sin puntos y tu número de legajo, los usamos para buscarte en la lista de la mesa.</p>
+      <label class="mesa__field">
+        <span>DNI</span>
+        <input id="mesa-dni" name="dni" inputmode="numeric" autocomplete="off" maxlength="12" required>
+      </label>
+      <label class="mesa__field">
+        <span>Legajo</span>
+        <input id="mesa-legajo" name="legajo" inputmode="numeric" autocomplete="off" maxlength="9" required>
+      </label>
+      <p class="mesa__error" id="mesa-error" role="alert" hidden></p>
+      <button class="button button--primary button--wide" id="mesa-submit" type="submit">Continuar</button>
+    </form>
+  </div>
+
+  <div class="completion" id="mesa-ready" hidden>
+    <div class="completion__sheet">
+      <span class="completion__mark" aria-hidden="true">✓</span>
+      <h1>Todo listo para la mesa</h1>
+      <p id="mesa-ready-copy">Tu computadora abrió el navegador seguro y figurás en la lista de la mesa.</p>
+      <p>El día del examen va a pasar lo mismo, pero con las preguntas. Ya podés salir.</p>
+      <div class="completion__actions">
+        <a class="button button--primary" href="https://pps-psico.github.io/campus-psicopatologia/parcial/salir.html" target="_top">
+          Salir del navegador seguro
+        </a>
+      </div>
     </div>
   </div>
 
@@ -137,7 +169,7 @@
     </form>
   </dialog>
 
-  <script src="config.js?v=13"></script>
-  <script type="module" src="app.js?v=22"></script>
+  <script src="config.js?v=14"></script>
+  <script type="module" src="app.js?v=23"></script>
 </body>
 </html>

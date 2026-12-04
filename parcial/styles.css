@@ -330,3 +330,19 @@ button { color: inherit; }
   overflow-wrap: anywhere;
 }
 .fatal__detail:empty { display: none; }
+
+/* Mesa de final · ingreso con DNI y legajo */
+.mesa__form { width: min(100%, 440px); }
+.mesa__field { display: grid; gap: var(--space-2); margin-bottom: var(--space-4); color: var(--text-strong); font-weight: 600; font-size: var(--text-sm); }
+.mesa__field input {
+  min-height: 48px;
+  padding: 0 var(--space-4);
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text-strong);
+  font-size: var(--text-lg);
+  letter-spacing: 0.04em;
+}
+.mesa__field input:focus { border-color: var(--accent); }
+.mesa__error { margin: 0 0 var(--space-4) !important; color: var(--raw-red-700) !important; font-weight: 600; }

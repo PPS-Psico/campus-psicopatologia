@@ -1,4 +1,4 @@
-import { ExamApi, requestMoodleContext } from "./api.js?v=3";
+import { ExamApi, requestMoodleContext } from "./api.js?v=4";
 import { MockExamApi } from "./mock-api.js?v=10";
 import { assertSafeExamBrowser, getSafeExamBrowserProof } from "./seb-guard.js?v=3";
 import {
@@ -13,7 +13,9 @@ const config = window.EXAM_CONFIG;
 // Con pase, la sesión guardada se ata a ese pase: en el recuperatorio de los
 // dos parciales, la parte B llega con otro pase y no tiene que retomar la A.
 // Una recarga conserva la URL, y con ella el mismo pase y la misma sesión.
-const tokenStorageKey = config.launchPass
+const tokenStorageKey = config.mesa
+  ? "psicopato-exam-token:mesa"
+  : config.launchPass
   ? `psicopato-exam-token:pase:${config.launchPass.slice(0, 24)}`
   : `psicopato-exam-token:${config.examId}:${config.practiceClass || "internal"}`;
 const elements = Object.fromEntries([
@@ -25,6 +27,8 @@ const elements = Object.fromEntries([
   "completion-copy", "receipt-student", "receipt-status", "receipt-score-row", "receipt-score",
   "receipt-time", "receipt-id", "receipt-id-row", "answer-review", "answer-review-summary", "answer-review-list",
   "demo-retry", "completion-exit", "completion-note",
+  "mesa-login", "mesa-form", "mesa-title", "mesa-copy", "mesa-dni", "mesa-legajo", "mesa-error",
+  "mesa-submit", "mesa-ready", "mesa-ready-copy",
 ].map((id) => [id, document.getElementById(id)]));
 
 const api = config.demo ? new MockExamApi(config.practiceClass) : new ExamApi(config);
@@ -53,6 +57,9 @@ const state = {
   submitting: false,
   timeoutHandled: false,
   sebProof: undefined,
+  // DNI y legajo de la mesa, sólo en memoria: un «Reintentar» después de
+  // «todavía no está habilitado» vuelve a entrar sin pedirlos de nuevo.
+  mesaIdentity: null,
 };
 
 const errorCopy = {
@@ -77,6 +84,8 @@ const errorCopy = {
 };
 
 function showOnly(name) {
+  elements["mesa-login"].hidden = name !== "mesa-login";
+  elements["mesa-ready"].hidden = name !== "mesa-ready";
   elements.boot.hidden = name !== "boot";
   elements.fatal.hidden = name !== "fatal";
   elements.exam.hidden = name !== "exam";
@@ -88,9 +97,24 @@ function setBoot(copy) {
   showOnly("boot");
 }
 
+// En la mesa no hay Campus: los mensajes que mandan «volver al aula» no sirven.
+const mesaErrorCopy = {
+  exam_not_open: ["El examen todavía no está habilitado", "Esperá la indicación en el Meet y tocá Reintentar. Tus datos ya quedaron cargados."],
+  exam_closed: ["El horario del examen terminó", "Avisá en el Meet si necesitás verificar tu entrega."],
+  invalid_attempt_session: ["La sesión del examen no es válida", "Tocá Reintentar para volver a ingresar con tu DNI y tu legajo."],
+  safe_browser_invalid: ["La configuración del navegador no es válida", "Cerrá el navegador seguro y volvé a abrir el link de la mesa."],
+  exam_has_no_questions: ["El examen todavía no tiene preguntas", "Avisá en el Meet al equipo docente."],
+};
+
+const mesaFormErrors = {
+  invalid_mesa_identity: "Revisá los números. El DNI va sin puntos y el legajo es el número que figura en tu libreta o en el SAC.",
+  mesa_not_registered: "No encontramos ese DNI con ese legajo en la lista de la mesa. Revisalos y probá de nuevo. Si están bien, avisá al equipo docente.",
+  mesa_too_many_attempts: "Hubo demasiados intentos con este DNI. Esperá quince minutos y avisá al equipo docente.",
+};
+
 function showFatal(error) {
   const code = error instanceof Error ? error.message : String(error);
-  const [title, copy] = errorCopy[code] || [
+  const [title, copy] = (config.mesa && mesaErrorCopy[code]) || errorCopy[code] || [
     "No pudimos conectar con el parcial",
     "Revisá tu conexión y reintentá. Si el problema continúa, avisá al equipo docente sin cerrar el Campus.",
   ];
@@ -498,6 +522,60 @@ function openSubmitDialog() {
   elements["submit-dialog"].showModal();
 }
 
+// Muestra el formulario de la mesa y resuelve con lo que el servidor devolvió
+// para ese DNI y legajo. Los errores de identidad se muestran en el mismo
+// formulario; los demás (examen no habilitado, sin conexión) se propagan.
+function askMesaIdentity(send, errorCode = "") {
+  return new Promise((resolve, reject) => {
+    const form = elements["mesa-form"];
+    const showError = (code) => {
+      elements["mesa-error"].textContent = mesaFormErrors[code] || "";
+      elements["mesa-error"].hidden = !mesaFormErrors[code];
+    };
+    showError(errorCode);
+    if (config.mesaPrueba) {
+      elements["mesa-title"].textContent = "Prueba del navegador seguro";
+      elements["mesa-copy"].textContent = "Escribí tu DNI sin puntos y tu número de legajo. Así comprobamos que estás en la lista de la mesa y que tu computadora está lista.";
+    }
+    elements["mesa-submit"].disabled = false;
+    showOnly("mesa-login");
+    elements["mesa-dni"].focus();
+
+    form.onsubmit = async (event) => {
+      event.preventDefault();
+      const identity = {
+        dni: elements["mesa-dni"].value.replace(/[.\s-]/g, ""),
+        legajo: elements["mesa-legajo"].value.replace(/[.\s-]/g, ""),
+      };
+      if (!/^\d{6,9}$/.test(identity.dni) || !/^\d{1,7}$/.test(identity.legajo)) {
+        showError("invalid_mesa_identity");
+        return;
+      }
+      elements["mesa-submit"].disabled = true;
+      elements["mesa-submit"].textContent = "Buscando…";
+      try {
+        const data = await send(identity);
+        state.mesaIdentity = identity;
+        form.onsubmit = null;
+        resolve(data);
+      } catch (error) {
+        const code = error instanceof Error ? error.message : String(error);
+        elements["mesa-submit"].disabled = false;
+        elements["mesa-submit"].textContent = "Continuar";
+        if (mesaFormErrors[code]) {
+          showError(code);
+        } else {
+          // El servidor reconoció a la persona pero no puede abrir el examen
+          // todavía: los datos se conservan para el Reintentar.
+          if (code === "exam_not_open") state.mesaIdentity = identity;
+          form.onsubmit = null;
+          reject(error);
+        }
+      }
+    };
+  });
+}
+
 async function bootstrap() {
   try {
     if (config.practiceRequested && !config.practiceClass) throw new Error("practice_not_available");
@@ -507,7 +585,19 @@ async function bootstrap() {
       state.sebProof = await getSafeExamBrowserProof();
       api.setSafeExamBrowserProof(state.sebProof);
     }
-    setBoot(config.practiceClass ? "Cargando las preguntas…" : "Verificando tu ingreso desde el Campus…");
+    setBoot(config.practiceClass ? "Cargando las preguntas…"
+      : config.mesa ? "Preparando el ingreso a la mesa…" : "Verificando tu ingreso desde el Campus…");
+
+    // Prueba técnica de la mesa: confirma el padrón y termina, sin examen.
+    if (config.mesa && config.mesaPrueba) {
+      const result = await askMesaIdentity((id) => api.mesaCheck(id.dni, id.legajo));
+      if (result.displayName) {
+        elements["mesa-ready-copy"].textContent =
+          `${result.displayName}, tu computadora abrió el navegador seguro y figurás en la lista de la mesa.`;
+      }
+      showOnly("mesa-ready");
+      return;
+    }
     if (config.demo && new URLSearchParams(location.search).get("reset") === "1") {
       api.reset();
       sessionStorage.removeItem(tokenStorageKey);
@@ -532,7 +622,16 @@ async function bootstrap() {
       // Safe Exam Browser agrega el pase del Campus a la URL de inicio. Cuando
       // viene por ahí, la identidad ya quedó resuelta antes de abrir el
       // navegador seguro y no hay ningún contexto de Moodle que pedir.
-      if (!config.demo && config.launchPass) {
+      if (config.mesa) {
+        const send = (id) => api.mesaLaunch(id.dni, id.legajo);
+        if (state.mesaIdentity) {
+          setBoot("Abriendo el examen…");
+          data = await send(state.mesaIdentity);
+        } else {
+          data = await askMesaIdentity(send);
+          setBoot("Abriendo el examen…");
+        }
+      } else if (!config.demo && config.launchPass) {
         setBoot("Confirmando tu identidad…");
         data = await api.launchWithPass(config.launchPass);
       } else {
