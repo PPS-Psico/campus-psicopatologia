@@ -201,8 +201,9 @@ function renderQuestion() {
     ? `${item.section} · Pregunta ${state.currentIndex + 1} de ${state.data.items.length}`
     : `Pregunta ${state.currentIndex + 1} de ${state.data.items.length}`;
   meta.append(number);
-  if (!config.practiceClass) {
-    // Las prácticas no puntúan: sólo el parcial muestra el valor de cada consigna.
+  if (!config.practiceClass && !config.mesa) {
+    // Las prácticas no puntúan y la mesa se corrige de forma global y
+    // cualitativa: sólo el parcial muestra el valor de cada consigna.
     const points = document.createElement("span");
     points.textContent = `${Number(item.points)} ${Number(item.points) === 1 ? "punto" : "puntos"}`;
     meta.append(points);
