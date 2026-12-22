@@ -11,7 +11,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  const pad=n=>String(n).padStart(2,'0');
  const data=window.CAMPUS_DATA;
  const brand=$('.nav__brand');
- if(brand){brand.replaceChildren(el('b','','UFLO'),el('span','','PsicopatologÃ­a I'))}
+ if(brand){brand.replaceChildren(el('b','','UFLO'),el('span','','Psicopatología I'))}
  const main=$('main');
  if(window.parent!==window){
    document.body.classList.add('enMoodle');
@@ -34,9 +34,9 @@ document.addEventListener('DOMContentLoaded',()=>{
  const classes=PROGRAMA.filter(c=>c.tipo==='clase'&&c.href);
  const cls=classes.find(c=>location.pathname.endsWith('/'+c.href));
  const unit=UNIDADES.find(c=>location.pathname.endsWith('/'+c.href));
- const forum=()=>{const a=link('Consultas â†—',CONFIG.forumUrl);a.target='_blank';a.rel='noopener';return a};
+ const forum=()=>{const a=link('Consultas ↗',CONFIG.forumUrl);a.target='_blank';a.rel='noopener';return a};
  const done=c=>get('done'+c.numero)==='1';
- const learn=(c)=>link((done(c)?'âœ“  ':'')+'Clase '+pad(c.numero)+' Â· '+c.titulo,'/'+c.href,'lessonLink');
+ const learn=(c)=>link((done(c)?'✓  ':'')+'Clase '+pad(c.numero)+' · '+c.titulo,'/'+c.href,'lessonLink');
  const tabbar=(items,parent,before)=>{
    const nav=el('nav','switcher');nav.setAttribute('aria-label','Secciones de estudio');
    parent.insertBefore(nav,before);
@@ -60,7 +60,7 @@ document.addEventListener('DOMContentLoaded',()=>{
    }
    box(prefs,'Lectura');box(notes,'Mis apuntes');
    for(const [varName,title,options] of [
-     ['type','TamaÃ±o del texto',[['1.09rem','Normal'],['1.28rem','Grande'],['1.48rem','Muy grande']]],
+     ['type','Tamaño del texto',[['1.09rem','Normal'],['1.28rem','Grande'],['1.48rem','Muy grande']]],
      ['space','Interlineado',[['1.65','Normal'],['1.5','Compacto'],['1.9','Amplio']]],
      ['width','Ancho de lectura',[['100%','Disponible'],['65ch','Medio'],['52ch','Estrecho']]]]){
       const label=el('label','split',title),select=el('select');
@@ -72,9 +72,9 @@ document.addEventListener('DOMContentLoaded',()=>{
    const focus=el('input');focus.type='checkbox';focus.checked=get('focus')==='1';
    focus.onchange=()=>{document.body.classList.toggle('quiet',focus.checked);set('focus',focus.checked?'1':'0')};focus.onchange();
    const lab=el('label','split','Sin distracciones');lab.append(focus);prefs.append(lab);
-   const memo=el('textarea');memo.placeholder='Ideas, citas y preguntasâ€¦';memo.value=get(id);
-   const msg=el('small','','Solo en este navegador. La cÃ¡tedra no recibe tus apuntes.');
-   memo.oninput=()=>msg.textContent=set(id,memo.value)?'Guardado en este navegador.':'No se pudo guardar. DescargÃ¡ una copia.';
+   const memo=el('textarea');memo.placeholder='Ideas, citas y preguntas…';memo.value=get(id);
+   const msg=el('small','','Solo en este navegador. La cátedra no recibe tus apuntes.');
+   memo.oninput=()=>msg.textContent=set(id,memo.value)?'Guardado en este navegador.':'No se pudo guardar. Descargá una copia.';
    notes.append(el('p','', $('h1').textContent),memo,msg,btn('Descargar',()=>{
      const text=[memo.value,...all('.answer').filter(t=>t.value).map(t=>t.getAttribute('aria-label')+'\n'+t.value)].join('\n\n');
      const a=link('',URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'})));a.download='Psicopatologia-'+id+'.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500)
@@ -87,23 +87,23 @@ document.addEventListener('DOMContentLoaded',()=>{
    const hero=$('.hero'),recent=classes.find(c=>c.numero===Number(get('recent')))||classes.find(c=>!done(c))||classes[0];
    const panel=el('div','resume'),a=el('div'),b=el('div','resumeAside');
    a.append(el('div','eyebrow','Unidad '+pad(recent.unidad)+'   /   Clase '+pad(recent.numero)),el('h1','',recent.titulo));
-   const actions=el('div','rowLinks');actions.append(link(get('recent')?'Continuar clase â†’':'Empezar clase â†’','/'+recent.href,'pill'),link('BibliografÃ­a','/'+recent.href+'#bibliografia'));a.append(actions);
-   b.append(el('div','eyebrow','PsicopatologÃ­a I'),el('h2','',CONFIG.comision),el('p','',CONFIG.docentes.join(' Â· ')),el('p','','Lunes Â· 8:30 Â· En lÃ­nea'));
+   const actions=el('div','rowLinks');actions.append(link(get('recent')?'Continuar clase →':'Empezar clase →','/'+recent.href,'pill'),link('Bibliografía','/'+recent.href+'#bibliografia'));a.append(actions);
+   b.append(el('div','eyebrow','Psicopatología I'),el('h2','',CONFIG.comision),el('p','',CONFIG.docentes.join(' · ')),el('p','','Lunes · 8:30 · En línea'));
    panel.append(a,b);hero.before(panel);
    const links=el('section','resources'),program=el('details','program');
-   program.append(el('summary','','InformaciÃ³n de cursada y programa'),hero);
-   links.append(el('h2','','Herramientas'),link('Leer el programa â†—',$('.hero__actions a',hero).href),link('GuÃ­a para responder','/guia-respuestas.html'),link('Parciales y prÃ¡cticas','/parcial.html'),link('Mesa de final','/final.html'),forum(),program);
+   program.append(el('summary','','Información de cursada y programa'),hero);
+   links.append(el('h2','','Herramientas'),link('Leer el programa ↗',$('.hero__actions a',hero).href),link('Guía para responder','/guia-respuestas.html'),link('Parciales y prácticas','/parcial.html'),link('Mesa de final','/final.html'),forum(),program);
    if(CONFIG.meetUrl){
-     const meet=link('Entrar a la clase por Meet â†—',CONFIG.meetUrl);
+     const meet=link('Entrar a la clase por Meet ↗',CONFIG.meetUrl);
      meet.target='_blank';meet.rel='noopener';program.before(meet);
    }
    const units=$('#unidades'),grid=$('#unidades-grid');
-   $('.section-head',units).replaceChildren(el('h2','','Unidades'),el('span','counter',classes.filter(done).length+' de '+classes.length+' clases leÃ­das'));
+   $('.section-head',units).replaceChildren(el('h2','','Unidades'),el('span','counter',classes.filter(done).length+' de '+classes.length+' clases leídas'));
    grid.replaceChildren();
    UNIDADES.forEach(u=>{
      const card=link('','/'+u.href,'chapter'),items=classes.filter(c=>c.unidad===u.numero);
      card.dataset.unit=u.numero;
-     card.append(el('div','eyebrow','Unidad '+pad(u.numero)+'   â†—'),el('h3','',u.titulo),el('small','',items.length===1?'1 clase':items.length+' clases'));
+     card.append(el('div','eyebrow','Unidad '+pad(u.numero)+'   ↗'),el('h3','',u.titulo),el('small','',items.length===1?'1 clase':items.length+' clases'));
      card.prepend(el('div','unitArt'));grid.append(card)
    });
    const lower=el('div','lower'),calendar=$('#cronograma');calendar.before(lower);lower.append(calendar,links);
@@ -134,7 +134,7 @@ document.addEventListener('DOMContentLoaded',()=>{
      const [,question,paragraph,num]=opening.pasos[index];
      all('button',steps).forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)));
      const lesson=classes.find(c=>c.numero===num);
-     content.replaceChildren(el('h2','',question),el('p','',paragraph),link('Ir a la clase '+pad(num)+' â†’','/'+lesson.href));
+     content.replaceChildren(el('h2','',question),el('p','',paragraph),link('Ir a la clase '+pad(num)+' →','/'+lesson.href));
    };
    opening.pasos.forEach(([label],i)=>{
      const option=btn(label,()=>select(i),'');
@@ -146,7 +146,7 @@ document.addEventListener('DOMContentLoaded',()=>{
    $('.hero__grid .prose',hero).prepend(el('h2','','Recorrido de la unidad'));
    const bib=sections[2];if(sections[3]&&classes.some(c=>c.numero===5))sections[3].hidden=true;
    const row=tools('unidad-'+unit.numero);main.insertBefore(row,intro);
-   tabbar([['programa','PresentaciÃ³n',[intro]],['ruta','Clases',[route]],['bibliografia','BibliografÃ­a',[bib]]],main,row);
+   tabbar([['programa','Presentación',[intro]],['ruta','Clases',[route]],['bibliografia','Bibliografía',[bib]]],main,row);
    const strip=el('div','unitStrip'),switcher=$('.switcher');
    switcher.before(strip);strip.append(switcher,row);
    return;
@@ -156,13 +156,13 @@ document.addEventListener('DOMContentLoaded',()=>{
  set('recent',cls.numero);
  const doc=$('.class-document'),head=$('.class-head'),rail=$('.class-rail'),meta=$('.class-head__meta');
  const status=btn('',()=>{set('done'+cls.numero,done(cls)?'0':'1');paint()});
- function paint(){status.textContent=done(cls)?'âœ“ LeÃ­da':'Marcar como leÃ­da';status.setAttribute('aria-pressed',done(cls))}
+ function paint(){status.textContent=done(cls)?'✓ Leída':'Marcar como leída';status.setAttribute('aria-pressed',done(cls))}
  paint();meta.append(status);
  const guide=el('section','intro'),body=el('div','classBody'),flow=el('div','flow');
  head.after(body);body.append(flow,rail);rail.replaceChildren(tools('clase-'+cls.numero));
  const contents=el('div','contents');contents.append(el('div','eyebrow','En esta clase'));rail.append(contents);
  const pages=all('.reading'),bib=el('section','biblios'),quiz=el('section','quiz');
- bib.append(el('h2','','BibliografÃ­a'));quiz.append(el('h2','','Repaso de los textos'),el('p','','EscribÃ­ con tus palabras y volvÃ© a la lectura para revisar. Las respuestas se guardan en este navegador.'));
+ bib.append(el('h2','','Bibliografía'));quiz.append(el('h2','','Repaso de los textos'),el('p','','Escribí con tus palabras y volvé a la lectura para revisar. Las respuestas se guardan en este navegador.'));
  const opening=$('.prose',head);guide.append(opening);
  all('aside.pull',head).forEach(a=>guide.append(a));
  guide.append($('#objetivos'));
@@ -174,37 +174,37 @@ document.addEventListener('DOMContentLoaded',()=>{
    const copy=el('div','citation');
    copy.append($('.reading__head',article).cloneNode(true));
    const a=$('.reading__actions',article);
-   if(a)copy.append(a.cloneNode(true));else copy.append(link('Ver fragmento en la guÃ­a â†’','#'+d.id));
-   bib.append(copy);contents.append(link(label+' Â· '+title,'#'+d.id));
+   if(a)copy.append(a.cloneNode(true));else copy.append(link('Ver fragmento en la guía →','#'+d.id));
+   bib.append(copy);contents.append(link(label+' · '+title,'#'+d.id));
    const questions=all('.ask__list>li',article);
    if(questions.length){
-     quiz.append(el('h3','',label+' Â· '+title));
+     quiz.append(el('h3','',label+' · '+title));
      questions.forEach((q,j)=>{
        const k='respuesta-'+cls.numero+'-'+i+'-'+j,det=el('details','axis'),summary=el('summary','',q.textContent.trim()),answer=el('textarea','answer');
-       answer.value=get(k);answer.setAttribute('aria-label',summary.textContent);answer.placeholder='DesarrollÃ¡ tu respuestaâ€¦';
-       const warning=el('small','','No se pudo guardar. DescargÃ¡ una copia desde Mis apuntes.');
+       answer.value=get(k);answer.setAttribute('aria-label',summary.textContent);answer.placeholder='Desarrollá tu respuesta…';
+       const warning=el('small','','No se pudo guardar. Descargá una copia desde Mis apuntes.');
        warning.hidden=true;warning.setAttribute('role','alert');
        answer.oninput=()=>{summary.classList.toggle('written',!!answer.value.trim());warning.hidden=set(k,answer.value)};
-       summary.classList.toggle('written',!!answer.value.trim());det.append(summary,answer,warning,link('Volver al texto â†’','#'+d.id));quiz.append(det);
+       summary.classList.toggle('written',!!answer.value.trim());det.append(summary,answer,warning,link('Volver al texto →','#'+d.id));quiz.append(det);
      });
    }
    const box=el('section','conversation'),actions=el('div','rowLinks');
    const tag='[P1C'+pad(cls.numero)+'E'+pad(i+1)+']';
    actions.append(btn('Copiar referencia',async ev=>{
-     try{await navigator.clipboard.writeText(tag+' '+title);ev.currentTarget?.blur();actions.firstChild.textContent='Referencia copiada'}catch{window.prompt('CopiÃ¡ la referencia',tag+' '+title)}
+     try{await navigator.clipboard.writeText(tag+' '+title);ev.currentTarget?.blur();actions.firstChild.textContent='Referencia copiada'}catch{window.prompt('Copiá la referencia',tag+' '+title)}
    }),forum());
-   box.append(el('div','eyebrow','Ateneo Â· '+label),el('p','','UsÃ¡ '+tag+' en el asunto y citÃ¡ el pasaje que querÃ©s discutir.'),actions);
+   box.append(el('div','eyebrow','Ateneo · '+label),el('p','','Usá '+tag+' en el asunto y citá el pasaje que querés discutir.'),actions);
    article.append(box);
  });
  const extra=[$('#mapa-visual'),$('#glosario'),$('#practica')].filter(Boolean);
  const close=$('#cierre');
- const items=[['guia','GuÃ­a',[guide,plan]],['bibliografia','BibliografÃ­a',[bib]]];
+ const items=[['guia','Guía',[guide,plan]],['bibliografia','Bibliografía',[bib]]];
  if(extra.length)items.push(['taller','Taller',extra]);
  items.push(['repaso','Repaso',[quiz]],['cierre','Cierre',[close]]);
  flow.append(...items.flatMap(a=>a[2]));
  tabbar(items,doc,body);
  const siblings=classes.filter(c=>c.unidad===cls.unidad&&c!==cls);
- if(siblings.length){rail.append(el('div','eyebrow','TambiÃ©n en la unidad'));siblings.forEach(c=>rail.append(learn(c)))}
+ if(siblings.length){rail.append(el('div','eyebrow','También en la unidad'));siblings.forEach(c=>rail.append(learn(c)))}
 });
 
 
