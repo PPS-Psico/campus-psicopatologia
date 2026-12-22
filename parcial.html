@@ -6,113 +6,74 @@
   <meta name="description" content="Fechas de parciales, parcial de prueba e instalación de Safe Exam Browser para Psicopatología I.">
   <title>Parcial · Psicopatología I</title>
   <link rel="icon" href="data:,">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/tokens.css?v=5">
   <link rel="stylesheet" href="assets/ui.css?v=7">
   <link rel="stylesheet" href="assets/parcial-info.css?v=10">
   <link rel="stylesheet" href="assets/marcas-texto.css?v=1">
   <link rel="stylesheet" href="assets/devolucion.css?v=7">
-</head>
-<body data-unit="1">
-<!--
-  THESIS: La preparación técnica forma parte del parcial. Esta página reemplaza
-  instrucciones dispersas por un recorrido único que distingue lo confirmado de
-  lo que todavía se está probando.
-  OWN-WORLD: Hereda el teal, la tipografía Outfit/Inter, las reglas editoriales,
-  los bordes de 1px y las superficies claras/oscuras del campus.
-  STORY: El estudiante encuentra las fechas confirmadas, instala SEB, completa un
-  parcial de prueba y distingue esa práctica de la modalidad todavía no definida.
-  FIRST VIEWPORT: Orientación y acceso a la prueba a la izquierda; fecha, alcance y
-  estado de definición del primer parcial en un panel compacto a la derecha.
-  FORM: Guía de preparación cronológica; extensión estrecha modelada directamente
-  según new-work. Clave rastreable: PARCIAL-READINESS-12209.
-  FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
--->
 
+  <link rel="stylesheet" href="assets/aula/aula.css?v=1">
+  <link rel="stylesheet" href="assets/aula/parcial.css?v=1">
+</head>
+<body data-unit="1" class="examPage">
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
   <div data-ui="nav" data-active="parcial"></div>
 
   <main class="container" id="contenido">
-    <!-- El acceso va primero: el día del parcial es lo único que se busca. -->
-    <section class="section parcial-acceso" id="acceso" aria-label="Acceso al parcial" style="max-width: 720px; padding-block: 0 var(--space-6);">
-    <aside class="rehearsal__launch" id="launch-panel">
-      <div class="rehearsal__launch-status">
-        <span class="badge badge--quiet" id="launch-badge">Reconociéndote…</span>
-      </div>
-      <p class="rehearsal__launch-title" id="launch-title">Abrir el recuperatorio</p>
-      <p class="rehearsal__launch-copy" id="launch-copy">
-        Estamos leyendo tus datos del Campus para prepararte el acceso.
-      </p>
-      <a class="btn btn--primary btn--lg" id="launch-button" href="#" hidden>
-        Abrir el recuperatorio en el navegador seguro
-        <span data-icon="arrowRight" data-size="18"></span>
-      </a>
-      <p class="exam-step__fallback" id="launch-note">
-        Necesitás Safe Exam Browser instalado: si todavía no lo tenés, seguí primero
-        <a href="#instalacion">los pasos de instalación</a>.
-      </p>
-    </aside>
-    </section>
 
-    <!-- El parcial corregido de quien entra: aparece sólo si ya se publicó. -->
-    <section class="section dev-en-parcial" id="mi-devolucion" aria-label="Tu parcial corregido" hidden></section>
-
-    <section class="guia-enlace card" aria-labelledby="guia-enlace-title">
-      <div>
-        <p class="dev-eyebrow">Para el recuperatorio</p>
-        <h2 class="guia-enlace__titulo" id="guia-enlace-title">Cómo responder una pregunta de parcial</h2>
-        <p class="guia-enlace__texto">Los errores que más se repitieron en el primer parcial, con ejemplos reales y anónimos, y cómo evitarlos.</p>
-      </div>
-      <a class="btn btn--secondary" href="guia-respuestas.html">Leer la guía <span data-icon="arrowRight" data-size="16"></span></a>
-    </section>
-
-    <section class="exam-info-hero settle" aria-labelledby="page-title">
-      <div>
-        <h1 id="page-title">Parcial</h1>
-        <p class="exam-info-hero__lead">
-          El parcial se abre desde esta sección del Campus y se responde en una ventana
-          cerrada de Safe Exam Browser. Es el mismo circuito del simulacro: el sistema te
-          reconoce por tu cuenta del aula y guarda cada respuesta en el servidor.
-        </p>
-        <div class="exam-info-hero__actions">
-          <a class="btn btn--primary btn--lg" href="#acceso">
-            Ir al acceso del parcial
-            <span data-icon="arrowRight" data-size="18"></span>
-          </a>
-          <a class="btn btn--secondary btn--lg" href="#instalacion">
-            Instalar Safe Exam Browser
-          </a>
+    <header class="examHead">
+      <h1>Parciales</h1>
+      <a class="pill" href="guia-respuestas.html">Cómo responder <span data-icon="arrowRight" data-size="17"></span></a>
+    </header>
+    <nav class="switcher" aria-label="Secciones de parciales">
+      <a href="#acceso">Evaluaciones</a>
+      <a href="#practicas">Prácticas</a>
+      <a href="#instalacion">Ayuda técnica</a>
+      <a href="#mi-devolucion" id="results-link" hidden>Devoluciones</a>
+    </nav>
+    <div data-panel="acceso">
+      <section id="acceso" aria-label="Acceso al examen">
+        <div id="launch-panel">
+          <div aria-live="polite" aria-atomic="true">
+            <span id="launch-badge" class="badge">Verificando acceso</span>
+            <h2 id="launch-title">Consultando tu cuenta del campus</h2>
+            <p id="launch-copy">El acceso se habilita desde el aula de Moodle.</p>
+            <p id="launch-note"></p>
+          </div>
+          <div class="examActions">
+            <a class="btn btn--primary" id="launch-button" href="#" hidden>Abrir examen <span data-icon="arrowRight" data-size="18"></span></a>
+            <a class="pill" id="campus-link" href="https://campus.uflo.edu.ar/course/view.php?id=12209" target="_blank" rel="noopener" hidden>Ir a Moodle ↗</a>
+            <a id="exam-contact" class="pill" target="_blank" rel="noopener">Consultas ↗</a>
+          </div>
         </div>
-      </div>
-
-      <aside class="exam-overview" aria-labelledby="first-exam-title">
-        <div class="exam-overview__status">
-          <span class="badge badge--accent">Confirmado</span>
-        </div>
-        <h2 class="sr-only" id="first-exam-title">Datos del recuperatorio</h2>
-        <p class="exam-overview__date" id="first-exam-date">16 de noviembre · 8:35 a 10:30</p>
-        <p class="exam-overview__scope" id="first-exam-scope">Sólo el parcial que te toca recuperar</p>
-        <ul class="exam-overview__facts">
-          <li><span data-icon="calendar" data-size="18"></span><span>La fecha, el horario y los contenidos ya están confirmados.</span></li>
-          <li><span data-icon="alert" data-size="18"></span><span>El sistema te abre sólo la versión que te corresponde. Si recuperás los dos parciales, rendís dos partes, cada una con su nota.</span></li>
-        </ul>
-      </aside>
-    </section>
-
-    <section class="section settle" id="evaluaciones" aria-labelledby="evaluation-title">
+      </section>
+    <section class="section settle staff" id="docencia" aria-labelledby="staff-title" hidden>
       <div class="section-head">
-        <h2 class="section-head__title" id="evaluation-title">Fechas de evaluación</h2>
-        <p class="section-head__subtitle">
-          Dos parciales y un recuperatorio único, los tres en el horario de la cursada.
+        <h2 class="section-head__title" id="staff-title">Corrección</h2>
+        <p class="section-head__subtitle" id="staff-copy">
+          Este bloque lo ves porque el Campus te reconoce como parte del equipo docente.
         </p>
       </div>
-      <div class="grid grid-3" id="evaluacion-grid"></div>
-      <p class="source-note">Las fechas quedan sujetas a la validación institucional del equipo docente y del Jefe de Área.</p>
+      <p class="staff__pending" id="staff-pending"></p>
+      <div class="flex flex-wrap gap-3">
+        <a class="btn btn--primary btn--lg" href="docentes/">
+          Abrir la estación de corrección
+          <span data-icon="arrowRight" data-size="18"></span>
+        </a>
+        <a class="btn btn--secondary btn--lg" href="devolucion.html">
+          Ver notas y devoluciones
+        </a>
+      </div>
     </section>
 
-    <section class="section settle" id="simulacro" aria-labelledby="rehearsal-title">
+
+      <section id="evaluaciones" aria-labelledby="evaluation-title">
+        <h2 id="evaluation-title">Calendario de evaluación · 2026</h2>
+        <div id="evaluacion-grid"></div>
+        <p class="source-note">Fechas sujetas a validación institucional.</p>
+      </section>
+      <details id="condiciones" class="fold">
+        <summary>Modalidad, consignas y condiciones de entrega</summary>
       <div class="section-head" data-modo="parcial">
         <h2 class="section-head__title" id="rehearsal-title">Recuperatorio · Lunes 16 de noviembre</h2>
         <p class="section-head__subtitle">
@@ -224,27 +185,98 @@
         </div>
 
       </div>
+
+      </details>
+      <div class="examShortcuts">
+        <a href="#practicas"><strong>Practicar por clase</strong><span>Preguntas con corrección inmediata</span></a>
+        <a href="#instalacion"><strong>Preparar el equipo</strong><span>Instalación y prueba de Safe Exam Browser</span></a>
+      </div>
+    </div>
+    <div data-panel="mi-devolucion">
+    <section class="section dev-en-parcial" id="mi-devolucion" aria-label="Tu parcial corregido" hidden></section>
+
+    </div>
+    <div data-panel="practicas">
+      <section id="practicas" aria-labelledby="practice-title">
+        <h2 id="practice-title">Prácticas por clase</h2>
+        <p class="introExam">Repetilas las veces que quieras. Al terminar, vas a ver las respuestas correctas. Tus intentos de práctica no se registran.</p>
+        <p class="sebInfo">Se abren con <strong>Safe Exam Browser</strong>. <a href="#instalacion">Ver cómo instalarlo →</a></p>
+      <div class="practice-links">
+        <article class="practice-link">
+          <div>
+            <h3>Clase 3 · Jaspers y el método psicopatológico</h3>
+            <p>Diez preguntas sobre comprender, explicar, desarrollo, proceso y la discusión con Freud.</p>
+            <p class="exam-step__fallback">
+              Si el botón no abre la aplicación,
+              <a href="parcial/practica-clase-3.seb" download="practica-clase-3.seb">descargá el archivo .seb</a>
+              y abrilo con doble clic.
+            </p>
+          </div>
+          <a class="btn btn--secondary" href="sebs://pps-psico.github.io/campus-psicopatologia/parcial/practica-clase-3.seb">
+            Practicar Clase 3 <span data-icon="arrowRight" data-size="16"></span>
+          </a>
+        </article>
+        <article class="practice-link">
+          <div>
+            <h3>Clase 4 · Síntoma, defensa y etiología</h3>
+            <p>Diez preguntas sobre formación de compromiso, series complementarias y represión.</p>
+            <p class="exam-step__fallback">
+              Si el botón no abre la aplicación,
+              <a href="parcial/practica-clase-4.seb" download="practica-clase-4.seb">descargá el archivo .seb</a>
+              y abrilo con doble clic.
+            </p>
+          </div>
+          <a class="btn btn--secondary" href="sebs://pps-psico.github.io/campus-psicopatologia/parcial/practica-clase-4.seb">
+            Practicar Clase 4 <span data-icon="arrowRight" data-size="16"></span>
+          </a>
+        </article>
+        <article class="practice-link">
+          <div>
+            <h3>Clase 6 · Neurosis obsesiva: Freud (1926) y Lacan</h3>
+            <p>Diez preguntas sobre la prohibición que satisface, la culpa del inocente, la regresión, anular y aislar, el deseo prohibido y la hazaña.</p>
+            <p class="exam-step__fallback">
+              Si el botón no abre la aplicación,
+              <a href="parcial/practica-clase-6.seb" download="practica-clase-6.seb">descargá el archivo .seb</a>
+              y abrilo con doble clic.
+            </p>
+          </div>
+          <a class="btn btn--secondary" href="sebs://pps-psico.github.io/campus-psicopatologia/parcial/practica-clase-6.seb">
+            Practicar Clase 6 <span data-icon="arrowRight" data-size="16"></span>
+          </a>
+        </article>
+        <article class="practice-link">
+          <div>
+            <h3>Clase 7 · Fobia, angustia y caso Juanito</h3>
+            <p>Diez preguntas sobre síntoma e inhibición, el conflicto de ambivalencia, la angustia señal y el cambio de la teoría entre 1895 y 1926.</p>
+            <p class="exam-step__fallback">
+              Si el botón no abre la aplicación,
+              <a href="parcial/practica-clase-7.seb" download="practica-clase-7.seb">descargá el archivo .seb</a>
+              y abrilo con doble clic.
+            </p>
+          </div>
+          <a class="btn btn--secondary" href="sebs://pps-psico.github.io/campus-psicopatologia/parcial/practica-clase-7.seb">
+            Practicar Clase 7 <span data-icon="arrowRight" data-size="16"></span>
+          </a>
+        </article>
+        <article class="practice-link">
+          <div>
+            <h3>Clase 8 · Paranoia, Schreber y la pérdida de realidad</h3>
+            <p>Ocho preguntas sobre la proyección en 1896 y en Schreber, los tiempos de la represión, el delirio como restablecimiento y el narcisismo.</p>
+            <p class="exam-step__fallback">
+              Si el botón no abre la aplicación,
+              <a href="parcial/practica-clase-8.seb" download="practica-clase-8.seb">descargá el archivo .seb</a>
+              y abrilo con doble clic.
+            </p>
+          </div>
+          <a class="btn btn--secondary" href="sebs://pps-psico.github.io/campus-psicopatologia/parcial/practica-clase-8.seb">
+            Practicar Clase 8 <span data-icon="arrowRight" data-size="16"></span>
+          </a>
+        </article>
+      </div>
     </section>
 
-    <section class="section settle staff" id="docencia" aria-labelledby="staff-title" hidden>
-      <div class="section-head">
-        <h2 class="section-head__title" id="staff-title">Corrección</h2>
-        <p class="section-head__subtitle" id="staff-copy">
-          Este bloque lo ves porque el Campus te reconoce como parte del equipo docente.
-        </p>
-      </div>
-      <p class="staff__pending" id="staff-pending"></p>
-      <div class="flex flex-wrap gap-3">
-        <a class="btn btn--primary btn--lg" href="docentes/">
-          Abrir la estación de corrección
-          <span data-icon="arrowRight" data-size="18"></span>
-        </a>
-        <a class="btn btn--secondary btn--lg" href="devolucion.html">
-          Ver notas y devoluciones
-        </a>
-      </div>
-    </section>
-
+    </div>
+    <div data-panel="instalacion">
     <section class="section settle" id="instalacion" aria-labelledby="install-title">
       <div class="section-head">
         <h2 class="section-head__title" id="install-title">Instalá Safe Exam Browser</h2>
@@ -314,6 +346,8 @@
       </p>
     </section>
 
+
+      <details class="fold" id="instrucciones"><summary>Cómo probar el sistema y entregar el examen</summary>
     <section class="section settle" id="paso-a-paso" aria-labelledby="steps-title">
       <div class="section-head">
         <h2 class="section-head__title" id="steps-title">Paso a paso completo</h2>
@@ -403,6 +437,9 @@
       </div>
     </section>
 
+
+      </details>
+      <details class="fold"><summary>Qué revisar antes de rendir</summary>
     <section class="section settle readiness-grid" aria-labelledby="ready-title">
       <div>
         <div class="section-head">
@@ -418,114 +455,9 @@
         </ul>
       </div>
 
-      <aside class="pending-board" aria-labelledby="pending-title">
-        <h3 id="pending-title">Todavía estamos definiendo</h3>
-        <dl>
-          <div><dt>Acceso del parcial real</dt><dd>El archivo definitivo se publica después de validar el simulacro en Windows, macOS e iPad.</dd></div>
-          <div><dt>Supervisión por Meet</dt><dd>La modalidad se informará después de comprobar que no interfiera con el navegador seguro.</dd></div>
-          <div><dt>Canal de contingencia</dt><dd>Antes del simulacro se indicará cómo avisar una falla sin perder el intento.</dd></div>
-        </dl>
-      </aside>
-    </section>
 
-    <section class="section practice-bank settle" id="practicas" aria-labelledby="practice-title">
-      <div class="section-head">
-        <h2 class="section-head__title" id="practice-title">Prácticas de repaso</h2>
-        <p class="section-head__subtitle">
-          Estas son para estudiar, no para evaluarte:
-          <strong class="text-strong">podés repetirlas todas las veces que quieras</strong>, al
-          terminar muestran las respuestas correctas y no queda registro de lo que hiciste. Se
-          abren con Safe Exam Browser, igual que el parcial, así que también sirven para que el
-          navegador seguro te resulte conocido. El
-          <a href="#simulacro">simulacro del parcial</a> funciona al revés: un solo intento,
-          queda guardado y no muestra las respuestas.
-        </p>
-      </div>
-      <div class="notice" style="margin-bottom: var(--space-8)">
-        <span class="notice__icon" data-icon="alert" data-size="22"></span>
-        <div>
-          <h3 class="notice__title">Necesitás Safe Exam Browser instalado</h3>
-          <p>
-            Si todavía no lo instalaste, seguí antes los pasos de la sección
-            <a href="#instalacion">Instalá Safe Exam Browser</a>. Las preguntas no se abren en
-            Chrome, Edge ni Safari: la aplicación las bloquea a propósito.
-          </p>
-        </div>
-      </div>
-      <div class="practice-links">
-        <article class="practice-link">
-          <div>
-            <h3>Clase 3 · Jaspers y el método psicopatológico</h3>
-            <p>Diez preguntas sobre comprender, explicar, desarrollo, proceso y la discusión con Freud.</p>
-            <p class="exam-step__fallback">
-              Si el botón no abre la aplicación,
-              <a href="parcial/practica-clase-3.seb" download="practica-clase-3.seb">descargá el archivo .seb</a>
-              y abrilo con doble clic.
-            </p>
-          </div>
-          <a class="btn btn--secondary" href="sebs://pps-psico.github.io/campus-psicopatologia/parcial/practica-clase-3.seb">
-            Practicar Clase 3 <span data-icon="arrowRight" data-size="16"></span>
-          </a>
-        </article>
-        <article class="practice-link">
-          <div>
-            <h3>Clase 4 · Síntoma, defensa y etiología</h3>
-            <p>Diez preguntas sobre formación de compromiso, series complementarias y represión.</p>
-            <p class="exam-step__fallback">
-              Si el botón no abre la aplicación,
-              <a href="parcial/practica-clase-4.seb" download="practica-clase-4.seb">descargá el archivo .seb</a>
-              y abrilo con doble clic.
-            </p>
-          </div>
-          <a class="btn btn--secondary" href="sebs://pps-psico.github.io/campus-psicopatologia/parcial/practica-clase-4.seb">
-            Practicar Clase 4 <span data-icon="arrowRight" data-size="16"></span>
-          </a>
-        </article>
-        <article class="practice-link">
-          <div>
-            <h3>Clase 6 · Neurosis obsesiva: Freud (1926) y Lacan</h3>
-            <p>Diez preguntas sobre la prohibición que satisface, la culpa del inocente, la regresión, anular y aislar, el deseo prohibido y la hazaña.</p>
-            <p class="exam-step__fallback">
-              Si el botón no abre la aplicación,
-              <a href="parcial/practica-clase-6.seb" download="practica-clase-6.seb">descargá el archivo .seb</a>
-              y abrilo con doble clic.
-            </p>
-          </div>
-          <a class="btn btn--secondary" href="sebs://pps-psico.github.io/campus-psicopatologia/parcial/practica-clase-6.seb">
-            Practicar Clase 6 <span data-icon="arrowRight" data-size="16"></span>
-          </a>
-        </article>
-        <article class="practice-link">
-          <div>
-            <h3>Clase 7 · Fobia, angustia y caso Juanito</h3>
-            <p>Diez preguntas sobre síntoma e inhibición, el conflicto de ambivalencia, la angustia señal y el cambio de la teoría entre 1895 y 1926.</p>
-            <p class="exam-step__fallback">
-              Si el botón no abre la aplicación,
-              <a href="parcial/practica-clase-7.seb" download="practica-clase-7.seb">descargá el archivo .seb</a>
-              y abrilo con doble clic.
-            </p>
-          </div>
-          <a class="btn btn--secondary" href="sebs://pps-psico.github.io/campus-psicopatologia/parcial/practica-clase-7.seb">
-            Practicar Clase 7 <span data-icon="arrowRight" data-size="16"></span>
-          </a>
-        </article>
-        <article class="practice-link">
-          <div>
-            <h3>Clase 8 · Paranoia, Schreber y la pérdida de realidad</h3>
-            <p>Ocho preguntas sobre la proyección en 1896 y en Schreber, los tiempos de la represión, el delirio como restablecimiento y el narcisismo.</p>
-            <p class="exam-step__fallback">
-              Si el botón no abre la aplicación,
-              <a href="parcial/practica-clase-8.seb" download="practica-clase-8.seb">descargá el archivo .seb</a>
-              y abrilo con doble clic.
-            </p>
-          </div>
-          <a class="btn btn--secondary" href="sebs://pps-psico.github.io/campus-psicopatologia/parcial/practica-clase-8.seb">
-            Practicar Clase 8 <span data-icon="arrowRight" data-size="16"></span>
-          </a>
-        </article>
-      </div>
-    </section>
-
+      </section></details>
+    </div>
   <footer class="site-footer">
       <span><strong class="text-strong">Psicopatología I</strong> · UFLO · <span id="year"></span></span>
       <span>Comisión 3 · Turno mañana</span>
@@ -539,47 +471,8 @@
   <script src="assets/icons.js?v=4"></script>
 <script src="assets/data.js?v=18"></script>
   <script src="assets/ui.js?v=9"></script>
-  <script>
-    (function () {
-      'use strict';
-      const firstExam = CAMPUS_DATA.PROGRAMA.find((entry) => entry.id === 'r01');
-      if (!firstExam) return;
-      document.getElementById('first-exam-date').textContent =
-        `${CampusUI.Dates.short(firstExam.fecha)} · 8:35 a 10:30`;
-      if (firstExam.alcance) document.getElementById('first-exam-scope').textContent = firstExam.alcance;
 
-      const evaluationGrid = document.getElementById('evaluacion-grid');
-      const evaluations = CAMPUS_DATA.PROGRAMA.filter((entry) =>
-        entry.tipo === 'parcial' || entry.tipo === 'recuperatorio'
-      );
-      for (const entry of evaluations) {
-        const card = document.createElement('article');
-        card.className = 'card exam';
-
-        const when = document.createElement('span');
-        when.className = 'exam__when';
-        when.textContent = CampusUI.Dates.range(entry.fecha, entry.fechaFin);
-        card.append(when);
-
-        if (entry.alcance) {
-          const scope = document.createElement('span');
-          scope.className = 'exam__scope';
-          scope.textContent = entry.alcance;
-          card.append(scope);
-        }
-
-        const title = document.createElement('h3');
-        title.className = 'evaluation-card__title';
-        title.textContent = entry.titulo;
-        card.append(title);
-
-        const copy = document.createElement('p');
-        copy.className = 'exam__desc';
-        copy.textContent = entry.desc;
-        card.append(copy);
-        evaluationGrid.append(card);
-      }
-    })();
-  </script>
+  <script src="assets/aula/aula.js?v=2"></script>
+  <script src="assets/aula/parcial.js?v=1"></script>
 </body>
 </html>
