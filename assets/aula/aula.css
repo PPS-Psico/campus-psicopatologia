@@ -8,9 +8,6 @@ html:root,html body{
  --accent:#5144ad;--accent-fill:#5144ad;--accent-strong:#433591;--accent-soft:#eceafa;--accent-text:#5144ad;
  --accent-fill-hover:#372c82;--page-gutter:clamp(1rem,4vw,4rem);--container-max:83rem;--container-reading:83rem;
 }
-html[data-theme=dark],html[data-theme=dark] body{
- --bg:#141629;--text:#e2e2f0;--text-strong:#f5f4ff;--surface:#1f223b;--border:#373954;--accent:#c2bbff;--accent-soft:#302c52;--accent-text:#c2bbff;--accent-strong:#c2bbff;--text-muted:#bbbcd0
-}
 html{scroll-padding-top:1rem}
 body{font-family:var(--font-body);background:var(--bg);color:var(--text)}
 [hidden]{display:none!important}
@@ -123,16 +120,14 @@ body .flow .section,.course .section{margin-top:32px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 /* Conservar el color de cada unidad desde la portada hasta la guía. */
-html:not([data-theme=dark]) body:is(.cover,[data-unit="1"]){
+html body:is(.cover,[data-unit="1"]){
  --accent:#5144ad;--accent-text:#493ba0;--accent-strong:#433591;--accent-soft:#eceafa;
  --accent-fill:#5144ad;--accent-fill-hover:#372c82;--accent-softer:#f4f2ff;
 }
-html:not([data-theme=dark]) body[data-unit="3"]{
+html body[data-unit="3"]{
  --accent:#276545;--accent-text:#235c40;--accent-strong:#205340;--accent-soft:#e0eee3;
  --accent-fill:#276545;--accent-fill-hover:#205340;--accent-softer:#f0f7f2;
 }
-html[data-theme=dark] body[data-unit="1"]{--accent:#c2bbff;--accent-text:#c2bbff;--accent-strong:#d4cfff;--accent-soft:#302c52}
-html[data-theme=dark] body[data-unit="3"]{--accent:#97dbb3;--accent-text:#97dbb3;--accent-strong:#b1ebc9;--accent-soft:#1a3b34}
 @media(width<32em){body .nav .nav__actions{margin-inline-start:auto;gap:6px}.lesson .class-head{margin-block-start:18px}}
 /* Portadas y recorridos de Psicopatología */
 .unitArt{aspect-ratio:16/9;background:url(unidades.png) 0 0 / 201% auto no-repeat}
@@ -179,7 +174,7 @@ html[data-theme=dark] body[data-unit="3"]{--accent:#97dbb3;--accent-text:#97dbb3
 }
 
 body.enMoodle{display:flow-root;min-height:0;height:auto}
-html:not([data-theme=dark]) body.enMoodle{--bg:white;background:white}
+html body.enMoodle{--bg:white;background:white}
 @media(width<65em){
  .enMoodle .studyTools{position:static;flex-wrap:wrap}
  .enMoodle .unitStrip{flex-wrap:wrap}
@@ -187,3 +182,6 @@ html:not([data-theme=dark]) body.enMoodle{--bg:white;background:white}
  .enMoodle.lesson .studyTools{margin-bottom:1rem}
  .enMoodle.lesson,.enMoodle.course{padding-bottom:12px}
 }
+.conversation .rowLinks a{display:inline-flex;align-items:center;min-height:44px;color:var(--accent-text);font:650 .94rem DM}
+.conversation .rowLinks a:last-child{background:var(--accent-fill);color:white;padding:10px 16px;border-radius:25px}
+.conversation .rowLinks button.pill{background:var(--surface);color:var(--accent-text)}

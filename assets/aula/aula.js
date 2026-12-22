@@ -34,7 +34,11 @@ document.addEventListener('DOMContentLoaded',()=>{
  const classes=PROGRAMA.filter(c=>c.tipo==='clase'&&c.href);
  const cls=classes.find(c=>location.pathname.endsWith('/'+c.href));
  const unit=UNIDADES.find(c=>location.pathname.endsWith('/'+c.href));
- const forum=()=>{const a=link('Consultas ↗',CONFIG.forumUrl);a.target='_blank';a.rel='noopener';return a};
+ const forum=(name='Ateneo ↗',axis='',compose=false)=>{
+   const url=new URL(CONFIG.forumUrl);
+   if(axis)url.searchParams.set('eje',axis);
+   if(compose){url.searchParams.set('nuevo','1');url.hash='collapseAddForm'}
+   const a=link(name,url.href);a.target='_blank';a.rel='noopener';return a};
  const done=c=>get('done'+c.numero)==='1';
  const learn=(c)=>link((done(c)?'✓  ':'')+'Clase '+pad(c.numero)+' · '+c.titulo,'/'+c.href,'lessonLink');
  const tabbar=(items,parent,before)=>{
@@ -192,7 +196,7 @@ document.addEventListener('DOMContentLoaded',()=>{
    const tag='[P1C'+pad(cls.numero)+'E'+pad(i+1)+']';
    actions.append(btn('Copiar referencia',async ev=>{
      try{await navigator.clipboard.writeText(tag+' '+title);ev.currentTarget?.blur();actions.firstChild.textContent='Referencia copiada'}catch{window.prompt('Copiá la referencia',tag+' '+title)}
-   }),forum());
+   }),forum('Ver debates ↗',tag.slice(1,-1)),forum('Nueva consulta ↗',tag.slice(1,-1),true));
    box.append(el('div','eyebrow','Ateneo · '+label),el('p','','Usá '+tag+' en el asunto y citá el pasaje que querés discutir.'),actions);
    article.append(box);
  });

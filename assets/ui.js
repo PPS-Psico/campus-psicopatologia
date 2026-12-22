@@ -13,31 +13,8 @@
   /* ========================================================================
      1. TEMA
      ======================================================================== */
-  const Theme = {
-    KEY: 'psicopato-campus-theme',
-
-    init() {
-      const saved = localStorage.getItem(this.KEY);
-      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-      this.apply(saved || (prefersDark ? 'dark' : 'light'));
-
-      if (!saved) {
-        window.matchMedia('(prefers-color-scheme: dark)')
-          .addEventListener('change', (e) => this.apply(e.matches ? 'dark' : 'light'));
-      }
-    },
-
-    apply(theme) { document.documentElement.setAttribute('data-theme', theme); },
-
-    current() { return document.documentElement.getAttribute('data-theme') || 'light'; },
-
-    toggle() {
-      const next = this.current() === 'dark' ? 'light' : 'dark';
-      this.apply(next);
-      localStorage.setItem(this.KEY, next);
-      return next;
-    }
-  };
+  document.documentElement.dataset.theme = 'light';
+  document.documentElement.style.colorScheme = 'light';
 
   /* ========================================================================
      2. EMBED · autoajuste de altura dentro del iframe de Moodle
@@ -155,7 +132,7 @@
         { key: 'inicio', label: 'Inicio', href: `${depth}index.html` },
         { key: 'clases', label: 'Clases', href: `${depth}index.html#unidades` },
         { key: 'cronograma', label: 'Cronograma', href: `${depth}index.html#cronograma` },
-        forumUrl ? { key: 'consultas', label: 'Consultas', href: forumUrl, target: '_top' } : null,
+        forumUrl ? { key: 'consultas', label: 'Ateneo', href: forumUrl, target: '_top' } : null,
         { key: 'parcial', label: 'Parcial', href: `${depth}parcial.html` }
       ].filter(Boolean);
 
@@ -173,8 +150,6 @@
             </a>
             <div class="nav__links">${renderLinks(false)}</div>
             <div class="nav__actions">
-              <button class="icon-btn" type="button" id="theme-toggle"
-                      aria-label="Cambiar a tema oscuro">${ICONS.svg('moon', 18)}</button>
               <button class="icon-btn nav__menu-toggle" type="button" id="nav-menu-toggle"
                       aria-label="Abrir menú" aria-expanded="false"
                       aria-controls="nav-mobile">${ICONS.svg('list', 18)}</button>
@@ -182,13 +157,6 @@
           </div>
           <div class="nav__mobile" id="nav-mobile" hidden>${renderLinks(true)}</div>
         </nav>`;
-
-      this.refreshThemeButton();
-
-      document.getElementById('theme-toggle')?.addEventListener('click', () => {
-        Theme.toggle();
-        this.refreshThemeButton();
-      });
 
       const menuBtn = document.getElementById('nav-menu-toggle');
       const menu = document.getElementById('nav-mobile');
@@ -205,14 +173,6 @@
       });
       menu?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
       document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
-    },
-
-    refreshThemeButton() {
-      const btn = document.getElementById('theme-toggle');
-      if (!btn) return;
-      const dark = Theme.current() === 'dark';
-      btn.innerHTML = ICONS.svg(dark ? 'sun' : 'moon', 18);
-      btn.setAttribute('aria-label', dark ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro');
     }
   };
 
@@ -246,7 +206,7 @@
      6. API PÚBLICA
      ======================================================================== */
   window.CampusUI = {
-    Theme, Embed, Dates, Nav, Excerpts,
+    Embed, Dates, Nav, Excerpts,
 
     /** data.js guarda rutas desde la raíz ("units/clase-01.html").
         Si la página vive dentro de /units/, el vínculo es hermano. */
@@ -256,7 +216,6 @@
     },
 
     init() {
-      Theme.init();
       Embed.init();
       Nav.render();
       if (window.ICONS) ICONS.hydrate(document);

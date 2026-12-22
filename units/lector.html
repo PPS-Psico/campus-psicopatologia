@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/tokens.css?v=5">
+  <link rel="stylesheet" href="../assets/tokens.css?v=6">
   <link rel="stylesheet" href="../assets/ui.css?v=7">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf_viewer.min.css">
   <style>
@@ -119,19 +119,6 @@
     }
     .textLayer { opacity: 1; mix-blend-mode: multiply; }
     .textLayer ::selection { background: rgba(13, 148, 136, 0.28); color: transparent; }
-
-    /* El tema oscurece la interfaz, nunca el papel ni el contenido del PDF. */
-    [data-theme="dark"] .pdf-pane {
-      background: #090d16;
-    }
-    [data-theme="dark"] .pdf-page {
-      background: var(--paper);
-      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.58), 0 2px 10px rgba(0, 0, 0, 0.32);
-    }
-    [data-theme="dark"] .textLayer ::selection {
-      background: rgba(13, 148, 136, 0.32);
-      color: transparent;
-    }
 
     /* Capa de resaltados del estudiante */
     .hl-layer { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: multiply; z-index: 1; }
@@ -378,7 +365,6 @@
       box-shadow: var(--shadow-xl); z-index: 100; opacity: 0; pointer-events: none;
       transition: opacity 0.25s, transform 0.25s;
     }
-    [data-theme="dark"] .reader-toast { background: #f1f5f9; color: #0f172a; }
     .reader-toast.is-on { opacity: 1; transform: translate(-50%, 0); }
 
     .pdf-pane,
@@ -469,7 +455,6 @@
         <span data-icon="download" data-size="18"></span>
         <span>Descargar PDF</span>
       </button>
-      <button class="tool-btn tool-btn--standalone desktop-tool" id="theme-btn" onclick="Reader.toggleTheme()" title="Cambiar tema" aria-label="Cambiar tema"></button>
       <div class="reader-more-wrap">
         <button class="tool-btn tool-btn--standalone" id="reader-more-btn" onclick="Reader.toggleMoreMenu()" aria-expanded="false" aria-controls="reader-more" aria-label="Más herramientas">
           <span data-icon="more" data-size="19"></span>
@@ -479,7 +464,6 @@
           <button class="reader-more__item" onclick="Reader.fitWidth(); Reader.closeMoreMenu()"><span data-icon="fit" data-size="18"></span>Ajustar al ancho</button>
           <button class="reader-more__item" onclick="Reader.zoom(1); Reader.closeMoreMenu()"><span data-icon="plus" data-size="18"></span>Ampliar</button>
           <button class="reader-more__item" onclick="Reader.downloadPDF(); Reader.closeMoreMenu()"><span data-icon="download" data-size="18"></span>Descargar PDF</button>
-          <button class="reader-more__item" onclick="Reader.toggleTheme(); Reader.closeMoreMenu()"><span data-icon="moon" data-size="18"></span>Cambiar tema</button>
         </div>
       </div>
       <button class="tool-btn tool-btn--annotation sidebar-toggle" onclick="Reader.toggleSidebar()" title="Abrir cuaderno de lectura" aria-label="Abrir cuaderno de lectura" aria-expanded="false" aria-controls="sidebar">
@@ -598,7 +582,6 @@
   const Reader = (function () {
     'use strict';
 
-    const THEME_KEY = 'psicopato-campus-theme';
     const COLORS = {
       yellow: '#fde047',
       green:  '#86efac',
@@ -620,27 +603,6 @@
     };
 
     /* ---------- Tema ---------- */
-    function initTheme() {
-      const saved = localStorage.getItem(THEME_KEY);
-      const dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
-      document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
-      refreshThemeIcon();
-    }
-    function toggleTheme() {
-      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-      document.documentElement.setAttribute('data-theme', next);
-      localStorage.setItem(THEME_KEY, next);
-      refreshThemeIcon();
-    }
-    function refreshThemeIcon() {
-      const dark = document.documentElement.getAttribute('data-theme') === 'dark';
-      const btn = document.getElementById('theme-btn');
-      btn.innerHTML = ICONS.svg(dark ? 'sun' : 'moon', 18);
-      btn.setAttribute('aria-label', dark ? 'Usar tema claro' : 'Usar tema oscuro');
-      const mobileTheme = document.querySelector('#reader-more .reader-more__item:last-child');
-      if (mobileTheme) mobileTheme.innerHTML = ICONS.svg(dark ? 'sun' : 'moon', 18) + (dark ? 'Usar tema claro' : 'Usar tema oscuro');
-    }
-
     function toggleMoreMenu() {
       const menu = document.getElementById('reader-more');
       const btn = document.getElementById('reader-more-btn');
@@ -1561,7 +1523,6 @@
     /* ---------- Init ---------- */
     function init() {
       ICONS.hydrate();
-      initTheme();
       initSidebarResizer();
       initVoices();
       initSelection();
@@ -1624,7 +1585,7 @@
     }
 
     return {
-      init, zoom, fitWidth, toggleTheme, switchTab, toggleSidebar,
+      init, zoom, fitWidth, switchTab, toggleSidebar,
       saveNotes, setVoiceSource, setRate, togglePlay, stop,
       search, exportAll, downloadPDF, toggleMoreMenu, closeMoreMenu,
     };

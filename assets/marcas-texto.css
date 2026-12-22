@@ -9,13 +9,6 @@
   --marca-resaltado: #fdecb5;
   --marca-numero: #6b4e00;
 }
-:root[data-theme="dark"] {
-  --marca-palabra: #f19a8f;
-  --marca-tilde: #fbbf24;
-  --marca-resaltado: rgba(251, 191, 36, 0.22);
-  --marca-numero: #f3d77c;
-}
-
 [hidden] { display: none !important; }
 
 .marca {

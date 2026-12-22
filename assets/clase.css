@@ -272,9 +272,6 @@
 
 /* El escaneo es una fotocopia: en tema oscuro se apoya sobre su propio papel,
    nunca se invierte, porque invertir vuelve ilegible el gris del original. */
-:root[data-theme="dark"] .excerpt__figure img { mix-blend-mode: normal; }
-:root[data-theme="dark"] .excerpt { border-color: rgba(148, 163, 184, 0.28); }
-
 /* Abrir el escaneo a tamaño completo, para leerlo fuera del ancho de la página. */
 .excerpt__zoom {
   display: flex; align-items: center; gap: var(--space-2);

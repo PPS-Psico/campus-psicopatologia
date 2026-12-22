@@ -14,15 +14,6 @@
   --guia-marca: rgba(217, 119, 6, 0.20);
   --font-papel: "Source Serif 4", Georgia, "Times New Roman", serif;
 }
-:root[data-theme="dark"] {
-  --guia-ok: #4ade80;
-  --guia-ok-soft: rgba(74, 222, 128, 0.10);
-  --guia-mal: #f19a8f;
-  --guia-mal-soft: rgba(241, 154, 143, 0.09);
-  --guia-papel: #111a2e;
-  --guia-marca: rgba(251, 191, 36, 0.20);
-}
-
 /* ---------------------------------------------------------------- cabeza */
 
 .guia-hero { padding: var(--space-10) 0 var(--space-8); max-width: var(--measure); }

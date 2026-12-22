@@ -11,7 +11,6 @@
 .mesa .conditions{grid-template-columns:1fr 1fr;margin-bottom:34px}
 .mesa .conditions article,.mesa .testBox{background:var(--accent-soft);border-radius:16px;padding:clamp(18px,2.1vw,28px)}
 .mesa .conditions article+article{background:#e1efe8;--accent-text:#245b42}
-html[data-theme=dark] .mesa .conditions article+article{background:#1c3732;--accent-text:#ade5ca}
 .mesa .conditions .eyebrow{color:var(--accent-text)}
 .mesa .conditions h3,.mesa .testBox h3,.mesa .sequence strong{font:550 1.58rem/1.12 News;letter-spacing:-.025em;display:block;color:var(--text-strong);margin:10px 0 7px}
 .mesa :is(.conditions,.sequence,.testBox,.fold) p{margin:0;line-height:1.6}
@@ -48,4 +47,3 @@ html[data-theme=dark] .mesa .conditions article+article{background:#1c3732;--acc
 }
 @media(max-width:355px){.mesa .switcher a{font-size:.77rem}}
 .mesa #launch-title{color:var(--text-strong);margin:0}
-html[data-theme=dark] .mesa .testBox .btn--primary{background:#d6d0ff;color:#191934}

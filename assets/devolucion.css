@@ -13,14 +13,6 @@
   --dev-papel: #fbfaf6;
   --font-papel: "Source Serif 4", Georgia, "Times New Roman", serif;
 }
-:root[data-theme="dark"] {
-  --dev-ok: #4ade80;
-  --dev-ok-soft: rgba(74, 222, 128, 0.12);
-  --dev-mal: #f19a8f;
-  --dev-mal-soft: rgba(241, 154, 143, 0.10);
-  --dev-papel: #111a2e;
-}
-
 .dev-hero { padding: var(--space-10) 0 var(--space-6); max-width: var(--measure); }
 .dev-hero h1 {
   margin: var(--space-2) 0 var(--space-3);
