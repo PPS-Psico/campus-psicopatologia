@@ -1,0 +1,51 @@
+.mesa .session,.mesa .session dl,.mesa .conditions,.mesa .sequence,.mesa .testGrid{display:grid;gap:18px}
+.mesa .session{grid-template-columns:1.35fr 1fr;align-items:center;background:linear-gradient(115deg,#11172d,#282451);color:white;border-radius:18px;padding:clamp(20px,3vw,38px);margin-bottom:32px}
+.mesa .session .eyebrow{color:#d0caff}
+.mesa .session h2{color:white;font-size:clamp(1.92rem,3.45vw,3.15rem);margin:12px 0 6px}
+.mesa .session p{color:#edeafb;margin:0;font-size:1.1rem}
+.mesa .session dl{grid-template-columns:1fr 1.22fr;margin:0}
+.mesa .session dl div{border-left:1px solid #ffffff44;padding-left:clamp(16px,2vw,32px)}
+.mesa .session dt{color:#d0caff;font:600 .9rem DM}
+.mesa .session dd{font:500 clamp(1.6rem,2.35vw,2.25rem)/1.1 News;margin:10px 0 0;color:white;letter-spacing:-.025em}
+.mesa .introExam{max-width:78ch;margin-bottom:20px}
+.mesa .conditions{grid-template-columns:1fr 1fr;margin-bottom:34px}
+.mesa .conditions article,.mesa .testBox{background:var(--accent-soft);border-radius:16px;padding:clamp(18px,2.1vw,28px)}
+.mesa .conditions article+article{background:#e1efe8;--accent-text:#245b42}
+html[data-theme=dark] .mesa .conditions article+article{background:#1c3732;--accent-text:#ade5ca}
+.mesa .conditions .eyebrow{color:var(--accent-text)}
+.mesa .conditions h3,.mesa .testBox h3,.mesa .sequence strong{font:550 1.58rem/1.12 News;letter-spacing:-.025em;display:block;color:var(--text-strong);margin:10px 0 7px}
+.mesa :is(.conditions,.sequence,.testBox,.fold) p{margin:0;line-height:1.6}
+.mesa .sequence{counter-reset:step;grid-template-columns:repeat(3,1fr);padding:0;list-style:none;margin:20px 0 28px}
+.mesa .sequence li{border-top:1px solid var(--border);padding-top:16px}
+.mesa .sequence li:before{counter-increment:step;content:counter(step,decimal-leading-zero);color:var(--accent-text);font:700 .89rem DM}
+.mesa .testGrid{grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);align-items:start;gap:clamp(20px,4vw,56px)}
+.mesa .testBox{grid-column:2;grid-row:1;display:grid;gap:15px}
+.mesa .testBox h3{margin:0}
+.mesa .testBox>a:not(.btn){font-weight:650}
+.mesa .testBox .exam-step__fallback{color:var(--text)}
+.mesa .exam-steps{grid-row:1;max-width:none}
+.mesa .source-note{margin:20px 0}
+.mesa .fold[open]{padding-bottom:20px}
+.mesa [data-mesa]>.pill{margin-top:16px}
+.mesa .platform-grid{align-items:stretch}
+.mesa .platform{display:flex;flex-direction:column}
+.mesa .platform .btn{margin-top:auto}
+@media(max-width:850px){
+ .mesa .session,.mesa .testGrid,.mesa .sequence{grid-template-columns:1fr}
+ .mesa .session dl{padding-top:15px;border-top:1px solid #ffffff44}
+ .mesa .session dl div:first-child{border:0;padding:0}
+ .mesa .testBox,.mesa .exam-steps{grid-column:auto;grid-row:auto}
+}
+@media(max-width:580px){
+ .mesa .conditions{grid-template-columns:1fr;gap:12px}
+ .mesa .examHead{display:block}
+ .mesa .examHead .pill{display:none}
+ .mesa .examHead h1{font-size:2.6rem}
+ .mesa .switcher{justify-content:space-between;gap:0 6px}
+ .mesa .session{margin-bottom:22px}
+ .mesa .session dd{font-size:1.47rem}
+ .mesa .exam-steps .exam-step{min-width:0}
+}
+@media(max-width:355px){.mesa .switcher a{font-size:.77rem}}
+.mesa #launch-title{color:var(--text-strong);margin:0}
+html[data-theme=dark] .mesa .testBox .btn--primary{background:#d6d0ff;color:#191934}

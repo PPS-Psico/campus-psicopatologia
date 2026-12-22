@@ -6,118 +6,69 @@
   <meta name="description" content="Instructivo de la mesa de final escrita de Psicopatología I del lunes 21 de diciembre.">
   <title>Mesa de final · Parte escrita · Psicopatología I</title>
   <link rel="icon" href="data:,">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/tokens.css?v=5">
   <link rel="stylesheet" href="assets/ui.css?v=7">
   <link rel="stylesheet" href="assets/parcial-info.css?v=10">
-  <style>
-    .final-page { max-width: 1280px; }
-    .final-head { padding-block: var(--space-12) var(--space-4); align-items: center; }
-    .final-head h1 { max-width: 16ch; }
-    .final-head__eyebrow { font-weight: 600; color: var(--accent-text); margin: 0 0 var(--space-3); }
-    .final-head .exam-overview__facts { gap: var(--space-4); }
-    .final-conditions { max-width: none; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--layout-gap); row-gap: var(--space-8); }
-    .final-test { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 400px); gap: var(--layout-gap); align-items: start; }
-    .final-test .exam-steps { max-width: none; }
-    .final-test .rehearsal__launch { position: sticky; top: var(--space-6); }
-    .final-test .rehearsal__launch-copy strong { color: var(--text-strong); }
-    .final-test .rehearsal__launch .exam-step__fallback { color: var(--text-muted); }
-    @media (max-width: 900px) {
-      .final-conditions, .final-test { grid-template-columns: 1fr; }
-      .final-test .rehearsal__launch { position: static; max-width: 620px; }
-    }
-  </style>
+
+  <link rel="stylesheet" href="assets/aula/aula.css?v=1">
+  <link rel="stylesheet" href="assets/aula/parcial.css?v=1">
+  <link rel="stylesheet" href="assets/aula/final.css?v=1">
 </head>
-<body>
-<!--
-  Página pública, sin depender de la sesión del Campus: la leen también
-  estudiantes de otras comisiones que no están matriculados en el aula 12209.
-  Es el instructivo que se manda por correo, así que reemplaza al PDF.
--->
+<body class="examPage mesa" data-unit="1">
+  <!-- Instructivo público compartido por correo, sin requerir matrícula en Moodle. -->
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
-
-  <main class="container final-page" id="contenido">
-
-    <section class="exam-info-hero settle final-head" aria-labelledby="page-title">
-      <div>
-        <p class="final-head__eyebrow">Psicopatología I · UFLO</p>
-        <h1 id="page-title">Mesa de final, parte escrita</h1>
-        <p class="exam-info-hero__lead">
-          Por la cantidad de inscriptas, la mesa del lunes 21 de diciembre es escrita
-          para todas. Se rinde en Safe Exam Browser, un navegador seguro que se
-          instala en tu computadora. Te pedimos que lo instales y lo pruebes estos
-          días, así el día de la mesa no hay sorpresas.
-        </p>
-        <div class="exam-info-hero__actions">
-          <a class="btn btn--primary btn--lg" href="#instalacion">
-            Instalar el navegador seguro
-            <span data-icon="arrowRight" data-size="18"></span>
-          </a>
-          <a class="btn btn--secondary btn--lg" href="#prueba">
-            Ir a la prueba
-          </a>
+  <div data-ui="nav" data-depth=""></div>
+  <main class="container" id="contenido">
+    <header class="examHead">
+      <h1 id="page-title">Mesa de final</h1>
+      <a class="pill" href="#prueba">Probar el navegador <span data-icon="arrowRight" data-size="17"></span></a>
+    </header>
+    <nav class="switcher" aria-label="Secciones de la mesa">
+      <a href="#escrito">Modalidad</a>
+      <a href="#instalacion">Instalación</a>
+      <a href="#prueba">Prueba</a>
+      <a href="#ayuda">Ayuda</a>
+    </nav>
+    <section id="escrito" data-mesa aria-labelledby="mesa-title">
+      <div class="session">
+        <div>
+          <span class="eyebrow">Mesa anterior · 2026</span>
+          <h2 id="mesa-title"><time datetime="2026-12-21T08:30:00-03:00">Lunes 21 de diciembre</time></h2>
+          <p>8:30 h · Google Meet</p>
         </div>
+        <dl>
+          <div><dt>Duración</dt><dd>2 horas</dd></div>
+          <div><dt>Escrito</dt><dd>4 preguntas</dd></div>
+        </dl>
       </div>
-
-      <aside class="exam-overview" aria-labelledby="mesa-title">
-        <h2 class="sr-only" id="mesa-title">Datos de la mesa</h2>
-        <p class="exam-overview__date">Lunes 21 de diciembre · 8:30</p>
-        <p class="exam-overview__scope">Por Google Meet</p>
-        <ul class="exam-overview__facts">
-          <li><span data-icon="check" data-size="18"></span><span>Cuatro preguntas para desarrollar sobre el programa de la materia que cursaste. Dura 2 horas.</span></li>
-          <li><span data-icon="check" data-size="18"></span><span>Regulares rinden solo el escrito. Pendientes, si lo aprueban, pasan al oral el mismo día.</span></li>
-          <li><span data-icon="check" data-size="18"></span><span>Entrás con tu DNI y tu número de legajo, sin usuario del Campus.</span></li>
-          <li><span data-icon="calendar" data-size="18"></span><span>Instalá y probá el navegador antes del viernes 18 de diciembre.</span></li>
-        </ul>
-      </aside>
-    </section>
-
-    <section class="section settle" id="escrito" aria-labelledby="escrito-title">
-      <div class="section-head">
-        <h2 class="section-head__title" id="escrito-title">Cómo es el escrito</h2>
+      <h2>¿Cómo se rinde según tu condición?</h2>
+      <p class="introExam">En esta mesa, todas las personas inscriptas rinden un escrito con cuatro preguntas para desarrollar sobre el programa de la materia que cursaron.</p>
+      <div class="conditions">
+        <article>
+          <span class="eyebrow">Regular</span>
+          <h3>Solo escrito</h3>
+          <p>Al entregar, esperá el comprobante y quedate en Meet hasta que el equipo docente te indique que podés salir.</p>
+        </article>
+        <article>
+          <span class="eyebrow">Pendiente</span>
+          <h3>Escrito y, si aprobás, oral</h3>
+          <p>El equipo docente corrige el escrito y te avisa por el mismo Meet si pasás al oral ese día.</p>
+        </article>
       </div>
-      <dl class="rehearsal__conditions final-conditions">
-        <div>
-          <dt>Cuatro preguntas para desarrollar</dt>
-          <dd>
-            Las preguntas salen del programa de la materia que cursaste y se responden
-            escribiendo.
-          </dd>
-        </div>
-        <div>
-          <dt>Regulares solo escrito, pendientes también oral</dt>
-          <dd>
-            Si estás en condición regular, rendís solo el escrito. Si estás en
-            condición pendiente, corregimos el escrito y te avisamos en el mismo Meet.
-            Si está aprobado, pasás al oral ese mismo día.
-          </dd>
-        </div>
-        <div>
-          <dt>Te conectás al Meet y desde ahí recibís el link</dt>
-          <dd>
-            El día de la mesa te conectás primero al Meet. Cuando empieza el escrito
-            pasamos el link en el chat. Al abrirlo se abre el navegador seguro, ponés tu
-            DNI y tu número de legajo y esperás a que habilitemos el examen. Te
-            recomendamos conectarte al Meet desde el celular, porque el navegador seguro
-            ocupa toda la pantalla de la computadora.
-          </dd>
-        </div>
-        <div>
-          <dt>Las respuestas se guardan solas</dt>
-          <dd>
-            Cada respuesta se guarda en el servidor mientras escribís. Si se corta
-            internet o se cierra la ventana, volvés a abrir el link y encontrás todo
-            como lo dejaste.
-          </dd>
-        </div>
-      </dl>
+      <h2 id="dia-title">El día de la mesa</h2>
+      <ol class="sequence">
+        <li><strong>Conectate a Meet</strong><p>Usá el celular para la videollamada. En la computadora o el iPad, Safe Exam Browser ocupa toda la pantalla. Tené el equipo cargado o enchufado y cerrá los demás programas.</p></li>
+        <li><strong>Abrí el enlace del chat</strong><p>La cátedra comparte el enlace al comenzar. Ingresá con tu DNI sin puntos y tu número de legajo. No necesitás una cuenta del campus. Esperá a que se habilite el escrito.</p></li>
+        <li><strong>Respondé y entregá</strong><p>Las respuestas se guardan en el servidor mientras escribís. Si se corta la conexión, volvé a abrir el enlace. Al terminar, tocá <b>Entregar</b>, esperá el comprobante y salí del navegador seguro.</p></li>
+      </ol>
+      <div class="examShortcuts">
+        <a href="#instalacion"><strong>Instalar Safe Exam Browser</strong><span>Windows, Mac o iPad</span></a>
+        <a href="#prueba"><strong>Probar el equipo</strong><span>Sin preguntas ni calificación</span></a>
+      </div>
     </section>
-
-    <section class="section settle" id="instalacion" aria-labelledby="install-title">
+    <section data-mesa id="instalacion" aria-labelledby="install-title">
       <div class="section-head">
-        <h2 class="section-head__title" id="install-title">Paso 1. Instalá Safe Exam Browser</h2>
+        <h2 class="section-head__title" id="install-title">Instalá Safe Exam Browser</h2>
         <p class="section-head__subtitle">
           Es gratuito. Instalalo en la misma computadora con la que vas a rendir. Funciona
           en Windows, Mac y iPad. No funciona en celulares Android ni en Chromebook.
@@ -183,19 +134,23 @@
         <a href="https://safeexambrowser.org/download_en.html" target="_blank" rel="noopener noreferrer">sitio de Safe Exam Browser</a>.
         Una vez instalado, el link de la prueba lo abre y lo configura solo.
       </p>
+
+      <a class="pill" href="#prueba">Ya lo instalé · Ir a la prueba →</a>
     </section>
+    <section id="prueba" data-mesa aria-labelledby="prueba-title">
+      <h2 id="prueba-title">Prueba del navegador seguro</h2>
+      <p class="introExam">Usa la misma configuración del examen, sin preguntas ni calificación. Para la mesa del 21 de diciembre se pidió hacerla antes del viernes 18. La prueba no da acceso al examen.</p>
+      <div class="testGrid">
+        <aside class="testBox" aria-labelledby="launch-title">
+          <h3 id="launch-title">Antes de empezar</h3>
+          <p>Tené a mano tu DNI y tu legajo. Al ingresar, se comprueba tu inscripción y se registra que hiciste la prueba.</p>
+          <a href="#instalacion">Necesito instalar el navegador →</a>
+        <a class="btn btn--primary btn--lg" href="sebs://pps-psico.github.io/campus-psicopatologia/parcial/mesa-prueba.seb">Probar el navegador seguro <span data-icon="arrowRight" data-size="18"></span></a>
+        <p class="exam-step__fallback">Si el botón no hace nada,
+        <a href="parcial/mesa-prueba.seb" download="mesa-prueba.seb">descargá el archivo .seb</a>
+        y abrilo con doble clic.</p>
 
-    <section class="section settle" id="prueba" aria-labelledby="prueba-title">
-      <div class="section-head">
-        <h2 class="section-head__title" id="prueba-title">Paso 2. Probá que funcione</h2>
-        <p class="section-head__subtitle">
-          La prueba usa exactamente el mismo navegador seguro del examen. No tiene
-          preguntas ni cuenta como nota. Hacela antes del viernes 18 de diciembre,
-          así tenemos tiempo de ayudarte si algo falla.
-        </p>
-      </div>
-
-      <div class="final-test">
+        </aside>
       <ol class="exam-steps">
         <li class="exam-step">
           <div>
@@ -242,51 +197,38 @@
         </li>
       </ol>
 
-      <aside class="rehearsal__launch" aria-labelledby="launch-title">
-        <p class="rehearsal__launch-title" id="launch-title">Probar el navegador seguro</p>
-        <p class="rehearsal__launch-copy">
-          Abre Safe Exam Browser con la misma configuración del examen. Tené a mano tu
-          <strong>DNI</strong> y tu <strong>número de legajo</strong>. Tarda menos de un minuto.
-        </p>
-        <a class="btn btn--primary btn--lg" href="sebs://pps-psico.github.io/campus-psicopatologia/parcial/mesa-prueba.seb">Probar el navegador seguro <span data-icon="arrowRight" data-size="18"></span></a>
-        <p class="exam-step__fallback">Si el botón no hace nada,
-        <a href="parcial/mesa-prueba.seb" download="mesa-prueba.seb">descargá el archivo .seb</a>
-        y abrilo con doble clic.</p>
-      </aside>
       </div>
+      <a class="pill" href="#ayuda">Resolver problemas →</a>
     </section>
-
-    <section class="section settle readiness-grid" aria-labelledby="problemas-title">
-      <div>
-        <div class="section-head">
-          <h2 class="section-head__title" id="problemas-title">Si algo no funciona</h2>
-        </div>
-        <ul class="check-list">
-          <li><span data-icon="check" data-size="19"></span><span>Si aparece un aviso de que hay un programa no permitido, cerralo o reiniciá la computadora y probá de nuevo.</span></li>
-          <li><span data-icon="check" data-size="19"></span><span>Si dice que no figurás en la lista, revisá el DNI y el legajo. Si están bien, escribinos.</span></li>
-          <li><span data-icon="check" data-size="19"></span><span>Si no podés instalar el programa, por ejemplo en una computadora del trabajo, conseguí otra para el día de la mesa y hacé la prueba en esa.</span></li>
-          <li><span data-icon="check" data-size="19"></span><span>Para cualquier otro problema, respondé el correo donde te mandamos este link, con una foto de la pantalla.</span></li>
-        </ul>
-      </div>
-
-      <aside class="pending-board" aria-labelledby="dia-title">
-        <h3 id="dia-title">El día de la mesa</h3>
-        <dl>
-          <div><dt>Antes</dt><dd>Computadora cargada o enchufada, programas cerrados y el celular a mano para el Meet.</dd></div>
-          <div><dt>Al empezar</dt><dd>Te conectás al Meet, abrís el link que pasamos en el chat y ponés DNI y legajo.</dd></div>
-          <div><dt>Al terminar</dt><dd>Tocás Entregar, esperás el comprobante y salís del navegador seguro. Seguís en el Meet hasta que te indiquemos. Si estás en condición pendiente, ahí te avisamos si pasás al oral.</dd></div>
-        </dl>
-      </aside>
+    <section id="ayuda" data-mesa aria-labelledby="problemas-title">
+      <h2 id="problemas-title">Si algo no funciona</h2>
+      <details class="fold"><summary>El botón de prueba no abre el navegador</summary>
+        <p>Verificá la <a href="#instalacion">instalación</a>. En <a href="#prueba">Prueba</a>, descargá el archivo .seb y abrilo con doble clic en el equipo donde instalaste Safe Exam Browser.</p>
+      </details>
+      <details class="fold"><summary>Aparece un programa no permitido</summary>
+        <p>Cerrá el programa que indica el aviso. Si sigue abierto en segundo plano, reiniciá la computadora y volvé a probar.</p>
+      </details>
+      <details class="fold"><summary>No figuro en la lista de la mesa</summary>
+        <p>Revisá que hayas escrito tu DNI sin puntos y el número de legajo correcto. Si los datos están bien, respondé al correo de la convocatoria.</p>
+      </details>
+      <details class="fold"><summary>No puedo instalar el navegador</summary>
+        <p>Si el equipo tiene restricciones de instalación, usá otro compatible y hacé la prueba en el mismo dispositivo con el que vas a rendir.</p>
+      </details>
+      <details class="fold"><summary>Se cortó la conexión durante el escrito</summary>
+        <p>Volvé a abrir el enlace que compartió la cátedra por Meet. Las respuestas guardadas en el servidor se recuperan al volver a entrar.</p>
+      </details>
+      <p class="sebInfo">Para otros problemas, respondé al correo de la convocatoria con una captura del aviso. Ocultá los datos personales antes de enviarla.</p>
     </section>
-
     <footer class="site-footer">
       <span><strong class="text-strong">Psicopatología I</strong> · UFLO · Mesa de final</span>
     </footer>
   </main>
 
   <script src="assets/icons.js?v=4"></script>
-  <script>
-    window.ICONS.hydrate();
-  </script>
+
+  <script src="assets/data.js?v=18"></script>
+  <script src="assets/ui.js?v=9"></script>
+  <script src="assets/aula/aula.js?v=2"></script>
+  <script src="assets/aula/final.js?v=1"></script>
 </body>
 </html>
