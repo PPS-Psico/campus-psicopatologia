@@ -5,7 +5,7 @@
 import { requestMoodleContext } from "../parcial/api.js?v=4";
 import { GraderApi } from "../docentes/api.js?v=5";
 import { FeedbackApi } from "../devolucion/api.js?v=2";
-import { crear, numero, etiquetaResultado, ordenarEntregas, pintarDevolucion, pintarListaNotas } from "./devolucion-vista.js?v=5";
+import { crear, numero, etiquetaResultado, ordenarEntregas, pintarDevolucion, pintarListaNotas } from "./devolucion-vista.js?v=6";
 
 const config = window.EXAM_CONFIG ?? {};
 const $ = (id) => document.getElementById(id);
@@ -137,7 +137,7 @@ async function iniciar() {
       return;
     }
     $("dev-lead").textContent = `${datos.studentName}, esta es la corrección de tus evaluaciones, la más reciente primero. `
-      + "En cada una están la nota, lo que escribiste con las marcas de la correctora y las respuestas de la opción múltiple.";
+      + "En cada una están la nota, lo que escribiste con las marcas de la correctora y las respuestas de la opción múltiple. Del final se ve solo la nota.";
     const destino = $("mi-devolucion");
     destino.replaceChildren();
     todas.forEach((snap) => {

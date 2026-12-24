@@ -2,14 +2,15 @@
 // ya se publicaron: la más reciente arriba (el recuperatorio, si lo rindió) y
 // después los parciales. Si no hay nada publicado, o quien entra no rindió (el
 // equipo docente, por ejemplo), la sección no aparece y la página sigue igual.
-import { devolucionPropia, pintarDevolucion, crear } from "./devolucion-vista.js?v=5";
+import { devolucionPropia, pintarDevolucion, crear, esFinal } from "./devolucion-vista.js?v=6";
 
 const config = window.EXAM_CONFIG ?? {};
 const destino = document.getElementById("mi-devolucion");
 
-const rotulo = (snap) => ((snap.examTitle ?? "").startsWith("Recuperatorio")
-  ? "Tu recuperatorio corregido"
-  : "Tu parcial corregido");
+const rotulo = (snap) => {
+  if (esFinal(snap)) return "Tu final";
+  return (snap.examTitle ?? "").startsWith("Recuperatorio") ? "Tu recuperatorio corregido" : "Tu parcial corregido";
+};
 
 async function mostrar() {
   if (!destino) return;

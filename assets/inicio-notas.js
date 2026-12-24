@@ -7,7 +7,7 @@
 // las arma el servidor y sólo llegan a quien entra desde el aula de Moodle.
 import { requestMoodleContext } from "../parcial/api.js?v=4";
 import { GraderApi } from "../docentes/api.js?v=5";
-import { crear, devolucionPropia, pintarListaNotas } from "./devolucion-vista.js?v=5";
+import { crear, devolucionPropia, pintarListaNotas } from "./devolucion-vista.js?v=6";
 
 const config = window.EXAM_CONFIG ?? {};
 const $ = (id) => document.getElementById(id);

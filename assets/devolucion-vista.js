@@ -18,6 +18,9 @@ export const numero = (valor) => {
   return Number(valor).toLocaleString("es-AR", { maximumFractionDigits: 2 });
 };
 
+// La mesa de final se publica junto a los parciales, pero muestra solo la nota.
+export const esFinal = (snap) => (snap?.examTitle ?? "").startsWith("Mesa de final");
+
 // ------------------------------------------------------------ devolución
 
 export function etiquetaResultado(resultado) {
@@ -35,6 +38,11 @@ export function pintarResumen(snap) {
   izquierda.append(crear("span", "dev-nota__rotulo", "Nota final"));
   const valor = crear("strong", "dev-nota__valor", numero(final));
   izquierda.append(valor, etiquetaResultado(snap.result));
+
+  if (esFinal(snap)) {
+    caja.append(izquierda);
+    return caja;
+  }
 
   const texto = crear("div", "dev-nota__criterio");
   texto.append(crear("p", null,
